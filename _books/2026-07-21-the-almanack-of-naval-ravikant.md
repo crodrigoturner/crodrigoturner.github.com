@@ -2,6 +2,7 @@
 layout: post
 title: "The Almanack of Naval Ravikant"
 author: "Eric Jorgenson, Jack Butcher, and Tim Ferriss"
+main_idea: "Wealth and happiness are skills you can learn; own equity instead of renting out your time."
 category: books
 lang: en
 tags:

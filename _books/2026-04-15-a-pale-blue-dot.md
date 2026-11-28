@@ -2,6 +2,7 @@
 layout: post
 title: "A Pale Blue Dot"
 author: "Carl Sagan"
+main_idea: "Earth is a tiny speck and the only home we know, so we should care for it and each other."
 category: books
 lang: en
 tags:

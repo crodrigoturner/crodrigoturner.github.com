@@ -2,6 +2,7 @@
 layout: post
 title: "Big Data Now"
 author: "O'Reilly Media"
+main_idea: "Big data pays off through analysis and through the new products it makes possible."
 category: books
 lang: en
 tags:

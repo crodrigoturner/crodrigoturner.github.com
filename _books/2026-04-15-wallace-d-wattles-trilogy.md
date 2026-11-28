@@ -2,6 +2,7 @@
 layout: post
 title: "Wallace D. Wattles Trilogy"
 author: "Wallace D. Wattles"
+main_idea: "There is abundance for everyone; success is becoming what you want to be."
 category: books
 lang: en
 tags:

@@ -2,6 +2,7 @@
 layout: post
 title: "The Innovators Dilemma"
 author: "Clayton Christensen"
+main_idea: "Good companies fail by listening to current customers and missing disruptive technologies."
 category: books
 lang: en
 tags:

@@ -2,6 +2,7 @@
 layout: post
 title: "The Midnight Library"
 author: "Matt Haig"
+main_idea: "Regret imagines better lives; the one you are living still holds every possibility."
 category: books
 lang: en
 tags:

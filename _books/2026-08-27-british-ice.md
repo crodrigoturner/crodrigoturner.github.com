@@ -2,6 +2,7 @@
 layout: post
 title: British ice
 author: "Owen Pomery"
+main_idea: "A remote British outpost in the Arctic still lives with the damage of its colonial past."
 excerpt: A graphic novel by Owen Pomery
 lang: en
 tags: 

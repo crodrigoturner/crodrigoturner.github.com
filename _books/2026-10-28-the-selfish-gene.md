@@ -2,6 +2,7 @@
 layout: post
 title: "The Selfish Gene"
 author: "Richard Dawkins"
+main_idea: "Evolution makes most sense from the gene's point of view."
 category: post
 lang: en
 tags:

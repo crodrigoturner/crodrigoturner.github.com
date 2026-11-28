@@ -2,6 +2,7 @@
 layout: post
 title: "On The Shortness Of Life"
 author: "Seneca"
+main_idea: "Life is not short; we waste much of it."
 category: books
 lang: en
 tags:

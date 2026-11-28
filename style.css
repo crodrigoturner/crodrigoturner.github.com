@@ -918,16 +918,21 @@ a.news-row:hover {
 
 
 
-/* reading list: same table as home, with title, author, notes and select */
+/* reading list: same table as home, with title over author, and main idea */
 .reading-table {
     margin-top: 40px;
 }
 
 .reading-table .news-head,
 .reading-table .news-row {
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr) 48px 48px;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
     gap: 16px;
     line-height: 1.4;
+}
+
+.reading-author {
+    display: block;
+    color: var(--color-muted);
 }
 
 /* home link in the nav: a yellow dot instead of a label */
@@ -1015,10 +1020,10 @@ a.news-row:hover {
         display: none;
     }
 
-    /* the reading list keeps all its columns on phones */
+    /* the reading list keeps both columns on phones */
     .reading-table .news-head,
     .reading-table .news-row {
-        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr) 40px 40px;
+        grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
         gap: 10px;
     }
 

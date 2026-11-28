@@ -2,6 +2,7 @@
 layout: post
 title: "Boost your Productivity"
 author: "Nicholas Bate"
+main_idea: "Small, precise tactics, such as one master list, make the future easier."
 category: books
 lang: en
 tags:

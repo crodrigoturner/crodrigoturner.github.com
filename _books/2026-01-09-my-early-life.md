@@ -2,6 +2,7 @@
 layout: post
 title: "My Early Life"
 author: "Winston S. Churchill"
+main_idea: "We learn when we are interested, and we get further by refusing to take no for an answer."
 category: books
 lang: en
 tags:

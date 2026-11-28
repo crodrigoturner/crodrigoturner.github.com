@@ -2,6 +2,7 @@
 layout: post
 title: "Outlandish Proverbs"
 author: "George Herbert"
+main_idea: "Centuries of everyday wisdom, kept in short proverbs."
 category: books
 lang: en
 tags:

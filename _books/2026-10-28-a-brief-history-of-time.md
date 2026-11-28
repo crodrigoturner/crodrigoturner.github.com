@@ -2,6 +2,7 @@
 layout: post
 title: "A Brief History of Time"
 author: "Stephen Hawking"
+main_idea: "A few physical laws can explain the universe, from the Big Bang to black holes."
 category: post
 lang: en
 tags:

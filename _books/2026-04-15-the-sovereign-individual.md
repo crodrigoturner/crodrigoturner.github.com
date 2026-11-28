@@ -2,6 +2,7 @@
 layout: post
 title: "The Sovereign Individual"
 author: "Lord William Rees-Mogg & James Dale Davidson"
+main_idea: "The information age will weaken nation-states and give power to individuals."
 category: books
 lang: en
 tags:

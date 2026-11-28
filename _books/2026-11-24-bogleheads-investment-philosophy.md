@@ -2,6 +2,7 @@
 layout: post
 title: "Boglehead's Investment Philosophy"
 author: "Bogleheads"
+main_idea: "Invest early, keep it simple and cheap, diversify and stay the course."
 category: books
 lang: en
 tags:

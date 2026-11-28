@@ -2,6 +2,7 @@
 layout: post
 title: "Tao Te Ching"
 author: "Lao Tzu"
+main_idea: "Be like water: humble, yielding and never forcing."
 category: post
 lang: en
 tags:

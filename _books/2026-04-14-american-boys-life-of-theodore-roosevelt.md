@@ -2,6 +2,7 @@
 layout: post
 title: "American Boys - Life of Theodore Roosevelt"
 author: "Edward Stratemeyer"
+main_idea: "Whatever you do, do it with all your might."
 category: books
 lang: en
 tags:

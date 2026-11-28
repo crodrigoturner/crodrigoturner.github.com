@@ -2,6 +2,7 @@
 layout: post
 title: "Poor Richards Almanac"
 author: "Benjamin Franklin"
+main_idea: "Thrift, hard work and good sense are the way to a good life."
 category: books
 lang: en
 tags:

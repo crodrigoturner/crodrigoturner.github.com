@@ -2,6 +2,7 @@
 layout: post
 title: "The Lean Startup"
 author: "Eric Ries"
+main_idea: "Build, measure and learn quickly to find out what customers really want."
 category: books
 lang: en
 tags:

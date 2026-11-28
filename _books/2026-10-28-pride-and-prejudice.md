@@ -2,6 +2,7 @@
 layout: post
 title: "Pride and Prejudice"
 author: "Jane Austen"
+main_idea: "First impressions mislead; love needs us to see past our own pride and prejudice."
 category: post
 lang: en
 tags:

@@ -2,6 +2,7 @@
 layout: post
 title: "Biomimicry Innovation Inspired By Nature"
 author: "Janine M. Benyus"
+main_idea: "Nature has already solved many of our design problems; we can learn by imitating it."
 category: books
 lang: en
 tags:

@@ -2,6 +2,7 @@
 layout: post
 title: "The Journal of Sir Walter Scott"
 author: "Sir Walter Scott"
+main_idea: "Keep working while there is still daylight."
 category: books
 lang: en
 tags:

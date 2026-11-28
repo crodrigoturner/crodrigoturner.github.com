@@ -2,6 +2,7 @@
 layout: post
 title: Old School
 author: "Nicholas Bate"
+main_idea: "Focus, discipline and timeless principles still work."
 category: post
 lang: en
 tags:

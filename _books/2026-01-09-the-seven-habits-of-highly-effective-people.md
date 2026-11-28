@@ -2,6 +2,7 @@
 layout: post
 title: "The Seven Habits Of Highly Effective People"
 author: "Stephen Covey"
+main_idea: "Lasting effectiveness comes from living by principles, from being proactive to renewing yourself."
 category: books
 lang: en
 tags:

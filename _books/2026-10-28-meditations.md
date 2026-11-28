@@ -2,6 +2,7 @@
 layout: post
 title: "Meditations"
 author: "Marcus Aurelius"
+main_idea: "You control your mind, not events; act with justice and stay calm."
 category: post
 lang: en
 tags:

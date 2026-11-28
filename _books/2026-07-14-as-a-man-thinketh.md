@@ -2,6 +2,7 @@
 layout: post
 title: "As a Man Thinketh"
 author: "James Allen"
+main_idea: "Your thoughts shape your character and your circumstances."
 category: books
 lang: en
 tags:

@@ -2,6 +2,7 @@
 layout: post
 title: "Getting Things Done"
 author: "David Allen"
+main_idea: "Get everything out of your head and into a system you trust, then decide the next action."
 category: books
 lang: en
 tags:

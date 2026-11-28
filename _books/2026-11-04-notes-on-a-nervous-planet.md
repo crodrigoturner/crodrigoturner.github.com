@@ -2,6 +2,7 @@
 layout: post
 title: Notes on a nervous planet
 author: "Matt Haig"
+main_idea: "Modern life feeds our anxiety; to feel better, disconnect and slow down."
 category: books
 lang: en
 tags:

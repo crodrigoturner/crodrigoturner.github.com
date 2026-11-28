@@ -2,6 +2,7 @@
 layout: post
 title: "The Richest Man in Babylon"
 author: "George S. Clason"
+main_idea: "Save part of all you earn, guard it and make it multiply."
 category: books
 lang: en
 tags:

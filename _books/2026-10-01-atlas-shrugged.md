@@ -2,6 +2,7 @@
 layout: post
 title: "Atlas Shrugged"
 author: "Ayn Rand"
+main_idea: "The world depends on its creators, and it stops when they stop."
 category: books
 lang: en
 tags:

@@ -2,6 +2,7 @@
 layout: post
 title: "How to Win Friends & influence people"
 author: "Dale Carnegie"
+main_idea: "Take a sincere interest in people and make them feel important."
 category: books
 lang: en
 tags:

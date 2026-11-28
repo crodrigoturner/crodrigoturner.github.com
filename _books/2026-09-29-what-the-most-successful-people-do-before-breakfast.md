@@ -2,6 +2,7 @@
 layout: post
 title: "What the Most Successful People Do Before Breakfast"
 author: "Laura Vanderkam"
+main_idea: "Use early mornings for what matters most: your career, your family and yourself."
 category: books
 lang: en
 tags:

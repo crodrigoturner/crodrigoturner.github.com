@@ -2,6 +2,7 @@
 layout: post
 title: "Rich Dad Poor Dad"
 author: "Robert T. Kiyosaki"
+main_idea: "Buy assets that pay you instead of liabilities that cost you."
 category: books
 lang: en
 tags:

@@ -2,6 +2,7 @@
 layout: post
 title: "The comfort book"
 author: "Matt Haig"
+main_idea: "Your worth is innate, and the hardest times often teach the most comforting lessons."
 category: books
 lang: en
 tags:
