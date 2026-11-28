@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "A Pale Blue Dot"
+author: "Carl Sagan"
 category: books
 lang: en
 tags:

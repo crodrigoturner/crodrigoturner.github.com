@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "The comfort book"
+author: "Matt Haig"
 category: books
 lang: en
 tags:

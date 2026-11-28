@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Boost your Productivity"
+author: "Nicholas Bate"
 category: books
 lang: en
 tags:

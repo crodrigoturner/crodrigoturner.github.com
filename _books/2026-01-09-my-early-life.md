@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "My Early Life"
+author: "Winston S. Churchill"
 category: books
 lang: en
 tags:

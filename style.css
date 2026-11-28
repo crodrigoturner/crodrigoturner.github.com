@@ -381,7 +381,7 @@ ol {
 
 ol>li {
     position: relative;
-    padding: 3px 0 3px 2em;
+    padding: 3px 0;
     counter-increment: ol-item;
 }
 
@@ -918,6 +918,18 @@ a.news-row:hover {
 
 
 
+/* reading list: same table as home, with title, author, notes and select */
+.reading-table {
+    margin-top: 40px;
+}
+
+.reading-table .news-head,
+.reading-table .news-row {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr) 48px 48px;
+    gap: 16px;
+    line-height: 1.4;
+}
+
 /* home link in the nav: a yellow dot instead of a label */
 .nav-home {
     display: block;
@@ -1001,6 +1013,17 @@ a.news-row:hover {
     .news-description,
     .news-category {
         display: none;
+    }
+
+    /* the reading list keeps all its columns on phones */
+    .reading-table .news-head,
+    .reading-table .news-row {
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr) 40px 40px;
+        gap: 10px;
+    }
+
+    .reading-table .news-head span:nth-child(n) {
+        display: block;
     }
 
     .archive-columns {

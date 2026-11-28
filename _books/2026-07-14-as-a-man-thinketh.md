@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "As a Man Thinketh"
+author: "James Allen"
 category: books
 lang: en
 tags:

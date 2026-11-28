@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "The Lean Startup"
+author: "Eric Ries"
 category: books
 lang: en
 tags:

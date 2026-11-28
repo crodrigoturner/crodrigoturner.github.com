@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Old School
+author: "Nicholas Bate"
 category: post
 lang: en
 tags:

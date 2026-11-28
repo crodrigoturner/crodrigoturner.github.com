@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Big Data Now"
+author: "O'Reilly Media"
 category: books
 lang: en
 tags:

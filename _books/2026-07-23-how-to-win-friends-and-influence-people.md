@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "How to Win Friends & influence people"
+author: "Dale Carnegie"
 category: books
 lang: en
 tags:

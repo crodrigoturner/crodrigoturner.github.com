@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "The Sovereign Individual"
+author: "Lord William Rees-Mogg & James Dale Davidson"
 category: books
 lang: en
 tags:

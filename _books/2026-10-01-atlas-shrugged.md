@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Atlas Shrugged"
+author: "Ayn Rand"
 category: books
 lang: en
 tags:

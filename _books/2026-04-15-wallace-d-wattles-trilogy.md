@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Wallace D. Wattles Trilogy"
+author: "Wallace D. Wattles"
 category: books
 lang: en
 tags:

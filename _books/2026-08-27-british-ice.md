@@ -1,6 +1,7 @@
 ---
 layout: post
 title: British ice
+author: "Owen Pomery"
 excerpt: A graphic novel by Owen Pomery
 lang: en
 tags: 

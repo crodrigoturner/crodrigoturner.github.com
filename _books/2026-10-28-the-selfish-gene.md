@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "The Selfish Gene"
+author: "Richard Dawkins"
 category: post
 lang: en
 tags:

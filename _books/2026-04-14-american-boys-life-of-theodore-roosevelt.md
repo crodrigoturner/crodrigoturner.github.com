@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "American Boys - Life of Theodore Roosevelt"
+author: "Edward Stratemeyer"
 category: books
 lang: en
 tags:

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Bertrand Russell, Prologue of Autobiography"
+author: "Bertrand Russell"
 category: books
 lang: en
 tags:

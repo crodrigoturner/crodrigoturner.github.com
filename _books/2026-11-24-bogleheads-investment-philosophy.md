@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Boglehead's Investment Philosophy"
+author: "Bogleheads"
 category: books
 lang: en
 tags:

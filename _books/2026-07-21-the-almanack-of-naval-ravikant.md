@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "The Almanack of Naval Ravikant"
+author: "Eric Jorgenson, Jack Butcher, and Tim Ferriss"
 category: books
 lang: en
 tags:

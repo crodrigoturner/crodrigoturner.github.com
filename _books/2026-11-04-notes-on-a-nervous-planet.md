@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Notes on a nervous planet
+author: "Matt Haig"
 category: books
 lang: en
 tags:

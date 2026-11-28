@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "The Midnight Library"
+author: "Matt Haig"
 category: books
 lang: en
 tags:

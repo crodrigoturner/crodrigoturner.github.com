@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "What the Most Successful People Do Before Breakfast"
+author: "Laura Vanderkam"
 category: books
 lang: en
 tags:

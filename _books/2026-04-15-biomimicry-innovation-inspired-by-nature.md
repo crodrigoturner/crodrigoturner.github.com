@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Biomimicry Innovation Inspired By Nature"
+author: "Janine M. Benyus"
 category: books
 lang: en
 tags:

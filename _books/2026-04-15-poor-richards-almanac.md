@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Poor Richards Almanac"
+author: "Benjamin Franklin"
 category: books
 lang: en
 tags:

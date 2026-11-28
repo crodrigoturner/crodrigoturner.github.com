@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "The Seven Habits Of Highly Effective People"
+author: "Stephen Covey"
 category: books
 lang: en
 tags:

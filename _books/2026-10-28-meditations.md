@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Meditations"
+author: "Marcus Aurelius"
 category: post
 lang: en
 tags:

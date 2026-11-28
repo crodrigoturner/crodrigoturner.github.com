@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "The Innovators Dilemma"
+author: "Clayton Christensen"
 category: books
 lang: en
 tags:

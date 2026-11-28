@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Pride and Prejudice"
+author: "Jane Austen"
 category: post
 lang: en
 tags:

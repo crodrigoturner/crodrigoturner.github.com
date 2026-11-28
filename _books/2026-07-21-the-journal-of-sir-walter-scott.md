@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "The Journal of Sir Walter Scott"
+author: "Sir Walter Scott"
 category: books
 lang: en
 tags:

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Getting Things Done"
+author: "David Allen"
 category: books
 lang: en
 tags:

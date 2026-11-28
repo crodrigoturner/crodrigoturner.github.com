@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Rich Dad Poor Dad"
+author: "Robert T. Kiyosaki"
 category: books
 lang: en
 tags:

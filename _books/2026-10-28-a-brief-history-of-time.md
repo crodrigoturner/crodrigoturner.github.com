@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "A Brief History of Time"
+author: "Stephen Hawking"
 category: post
 lang: en
 tags:

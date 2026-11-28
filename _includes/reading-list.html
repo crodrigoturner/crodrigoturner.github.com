@@ -1,0 +1,22 @@
+{% comment %}
+  Books table. Author comes from `author:`, the star from `select: true` in the book's front matter.
+  Notes is "y" when the book has any text besides its cover image.
+{% endcomment %}
+<div class="news-table reading-table">
+<div class="news-head">
+<span>Title</span>
+<span>Author</span>
+<span>Notes</span>
+<span>Select</span>
+</div>
+{% assign all_books = site.books | sort_natural: 'title' %}
+{% for book in all_books %}
+{% assign notes = book.content | markdownify | strip_html | strip %}
+<a class="news-row" href="{{ book.url }}">
+<span class="news-title">{{ book.title }}</span>
+<span class="reading-author">{{ book.author }}</span>
+<span>{% if notes != '' %}y{% else %}n{% endif %}</span>
+<span>{% if book.select %}*{% endif %}</span>
+</a>
+{% endfor %}
+</div>

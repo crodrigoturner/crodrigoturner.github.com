@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "On The Shortness Of Life"
+author: "Seneca"
 category: books
 lang: en
 tags:

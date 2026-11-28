@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "The Richest Man in Babylon"
+author: "George S. Clason"
 category: books
 lang: en
 tags:

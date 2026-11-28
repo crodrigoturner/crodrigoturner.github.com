@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Tao Te Ching"
+author: "Lao Tzu"
 category: post
 lang: en
 tags:

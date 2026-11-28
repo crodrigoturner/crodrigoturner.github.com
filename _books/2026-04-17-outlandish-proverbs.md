@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Outlandish Proverbs"
+author: "George Herbert"
 category: books
 lang: en
 tags:
