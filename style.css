@@ -393,7 +393,7 @@ ol>li::before {
     color: var(--color-muted);
 }
 
-ol li p{margin-left:10px;}
+ol li > *{margin-left:10px;}
 
 article ul li,
 ul li {
