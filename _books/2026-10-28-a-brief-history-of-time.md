@@ -12,8 +12,6 @@ cover: https://covers.openlibrary.org/b/id/10432365-L.jpg
 status: finished
 ---
 
-author: Stephen Hawking
-
 1. Theories based on what you’ve seen in the past can help predict the future.
 
 2. A theory, in its most basic terms, is a model that accurately explains large groups of observations.

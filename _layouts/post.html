@@ -6,6 +6,23 @@
 <h2>{{page.title}}</h2>
 <p class="meta"> <span class="reading-time" id="reading-time"></span> <a href="mailto:rodrigoturner.carlos@gmail.com?subject={{ page.title }}">Reply by email</a></p>
 
+{% if page.collection == 'books' %}
+{% comment %} books: details and main idea from the front matter, then the notes if there is any text {% endcomment %}
+<div class="book-info">
+{% if page.author %}
+<h3>Book details</h3>
+<p>Author: {{ page.author }}</p>
+{% endif %}
+{% if page.main_idea %}
+<h3>Main ideas</h3>
+<p>{{ page.main_idea }}</p>
+{% endif %}
+{% assign notes = content | strip_html | strip %}
+{% if notes != '' %}
+<h3>Notes</h3>
+{% endif %}
+</div>
+{% endif %}
 {{content}}
 </article>
 </section>
@@ -14,7 +31,7 @@
 (function () {
   var el = document.getElementById("reading-time");
   var copy = el.closest("article").cloneNode(true);
-  copy.querySelectorAll(".back-link, h2, .reading-time, .meta, script, style").forEach(function (n) { n.remove(); });
+  copy.querySelectorAll(".back-link, h2, .book-info, .reading-time, .meta, script, style").forEach(function (n) { n.remove(); });
   var words = copy.textContent.trim().split(/\s+/).filter(Boolean).length;
   if (words) el.textContent = Math.max(1, Math.round(words / 200)) + " min read";
 })();
