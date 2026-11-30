@@ -1,0 +1,86 @@
+---
+layout: page
+title: Resources
+lang: en
+---
+
+<p>Tools and sites I have come across and want to keep.</p>
+
+<div class="news-table resources-table">
+<div class="news-head">
+<span>Name</span>
+<span>Category</span>
+</div>
+<div id="resources-rows"><p id="resources-status">Loading…</p></div>
+</div>
+
+<script>
+// live rows from the TOOLS Google Sheet (columns: Name, URL, Category, Description).
+// the sheet has to be shared as "Anyone with the link: Viewer"
+(function () {
+  var sheet = "1anrKbkZMfG8tAydy5ovXoXFoiCkUmuwYxVsq1D7-yGo";
+  var gid = "0";
+  var box = document.getElementById("resources-rows");
+  var status = document.getElementById("resources-status");
+
+  // CSV with quoted fields, which may hold commas, line breaks and doubled quotes
+  function parse(text) {
+    var rows = [], row = [], field = "", quoted = false;
+    for (var i = 0; i < text.length; i++) {
+      var c = text[i];
+      if (quoted) {
+        if (c !== '"') field += c;
+        else if (text[i + 1] === '"') { field += c; i++; }
+        else quoted = false;
+      } else if (c === '"') quoted = true;
+      else if (c === ",") { row.push(field); field = ""; }
+      else if (c === "\n") { row.push(field); rows.push(row); row = []; field = ""; }
+      else if (c !== "\r") field += c;
+    }
+    if (field || row.length) { row.push(field); rows.push(row); }
+    return rows;
+  }
+
+  function span(className, text) {
+    var el = document.createElement("span");
+    el.className = className;
+    el.textContent = text;
+    return el;
+  }
+
+  fetch("https://docs.google.com/spreadsheets/d/" + sheet + "/gviz/tq?tqx=out:csv&headers=1&gid=" + gid)
+    .then(function (res) {
+      if (!res.ok) throw new Error("sheet answered " + res.status);
+      return res.text();
+    })
+    .then(function (text) {
+      var rows = parse(text);
+      var head = rows.shift().map(function (h) { return h.trim().toLowerCase(); });
+      function cell(row, name) { return (row[head.indexOf(name)] || "").trim(); }
+
+      var list = document.createDocumentFragment();
+      rows.forEach(function (row) {
+        var name = cell(row, "name");
+        if (!name) return;
+        var url = cell(row, "url");
+        // only real web addresses become links
+        var isLink = /^https?:\/\//i.test(url);
+        var item = document.createElement(isLink ? "a" : "div");
+        item.className = "news-row";
+        if (isLink) { item.href = url; item.target = "_blank"; item.rel = "noopener noreferrer"; }
+        var title = span("news-title", name);
+        var description = cell(row, "description");
+        if (description) title.appendChild(span("resource-description", description));
+        item.appendChild(title);
+        item.appendChild(span("news-category", cell(row, "category")));
+        list.appendChild(item);
+      });
+      if (!list.childNodes.length) throw new Error("no rows");
+      box.replaceChildren(list);
+    })
+    .catch(function (err) {
+      console.error("Resources:", err);
+      status.textContent = "The list could not be loaded right now.";
+    });
+})();
+</script>

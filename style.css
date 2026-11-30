@@ -957,7 +957,16 @@ a.news-row:hover {
     line-height: 1.4;
 }
 
-.reading-author {
+/* resources list: name over description, and category */
+.resources-table .news-head,
+.resources-table .news-row {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 1.2fr);
+    gap: 16px;
+    line-height: 1.4;
+}
+
+.reading-author,
+.resource-description {
     display: block;
     color: var(--color-muted);
 }
@@ -1045,6 +1054,12 @@ a.news-row:hover {
     .news-description,
     .news-category {
         display: none;
+    }
+
+    /* resources on phones: the category is hidden, so the name takes the full width */
+    .resources-table .news-head,
+    .resources-table .news-row {
+        grid-template-columns: minmax(0, 1fr);
     }
 
     /* the reading list keeps both columns on phones */

@@ -4,3 +4,7 @@ _site
 .jekyll-metadata
 vendor
 _data/steps.json
+# Google Drive shortcut files, unreadable outside Drive
+*.gsheet
+*.gdoc
+*.gslides
