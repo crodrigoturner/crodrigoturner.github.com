@@ -373,6 +373,8 @@ ul {
 
 /* numbers drawn by a counter so they sit on the text's left edge, with wrapped lines indented after them */
 ol {
+    /* headings float: start below them, or the first item covers what is above */
+    clear: both;
     padding-left: 0;
     width: 100%;
     counter-reset: ol-item;
