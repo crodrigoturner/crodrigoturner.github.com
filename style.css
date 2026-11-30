@@ -19,8 +19,8 @@
 
 :root {
     --site-width: 960px;
-    --color-text: #00356b;
-    --color-link: #b23a0e;
+    --color-text: #2b2e32;
+    --color-link: #00356b;
     --color-link-hover: #862b0a;
     --color-muted: #4a6478;
     --color-border: #d5e0ea;
@@ -381,7 +381,7 @@ ol {
 
 ol>li {
     position: relative;
-    padding: 3px 0;
+    padding: 3px 0 3px 2.5em;
     counter-increment: ol-item;
 }
 
@@ -393,7 +393,19 @@ ol>li::before {
     color: var(--color-muted);
 }
 
-ol li > *{margin-left:10px;}
+/* lists of 100 items or more need room for longer numbers */
+ol:has(> li:nth-child(100))>li {
+    padding-left: 4em;
+}
+
+/* loose lists: keep the first paragraph level with its number */
+ol>li>p:first-child {
+    margin-top: 0;
+}
+
+ol>li>p:last-child {
+    margin-bottom: 0;
+}
 
 article ul li,
 ul li {
@@ -919,6 +931,20 @@ a.news-row:hover {
 }
 
 
+
+/* arrow at the right end of a row; always takes its space, so the text does not move on hover */
+.news-row>:last-child::before {
+    content: "\2192";
+    float: right;
+    margin-left: 10px;
+    font: 400 16px/1 "Inter", sans-serif;
+    opacity: 0;
+}
+
+.news-row:hover>:last-child::before,
+.news-row:focus-visible>:last-child::before {
+    opacity: 1;
+}
 
 /* reading list: same table as home, with title over author, and main idea */
 .reading-table {
