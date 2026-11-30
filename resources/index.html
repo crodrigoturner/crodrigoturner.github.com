@@ -1,120 +1,146 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Carlos's Tool Index</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-/* VOICE everyday reference, calm and useful
-   IDEA a printed library catalogue: subject shelves, then entries with a name, a source and one line
-   PICTURE the shelf chart: every category as a bar sized by how many tools it holds, click to filter
-   COLOUR white ground, near-black ink, ultramarine accent, cool grey rules; deep navy at night
-   TYPE Spectral for titles and tool names, Inter for text and controls
-   LAYOUT title + search across the top, shelf chart full width, then the list in category sections; phone stacks the same order */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#e9e9f2);--mute:light-dark(#5d6070,#a3a6bb);--rule:light-dark(#e3e4ea,#262839);--acc:light-dark(#1d2bd8,#8c95ff);--accbg:light-dark(#eef0ff,#191c3d);--tag:light-dark(#8a3b12,#f0a37a);--tagbg:light-dark(#fbeee6,#2c1a12)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:80px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
-header{padding-top:clamp(28px,4vw,56px)}
-h1{font:600 clamp(32px,5vw,50px)/1.05 Spectral,Georgia,serif;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
-.lede{color:var(--mute);margin:0 0 24px;max-width:62ch}
-.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:22px}
-#q{flex:1 1 280px;font:16px Inter,sans-serif;padding:11px 14px;min-height:44px;border:1.5px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink)}
-#q:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--accbg)}
-.tog{display:flex;align-items:center;gap:8px;min-height:44px;color:var(--mute);font-size:15px;cursor:pointer;white-space:nowrap}
-.tog input{width:18px;height:18px;accent-color:var(--acc)}
-#reset{font:500 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1.5px solid var(--rule);background:none;color:var(--ink);cursor:pointer}
-#reset:hover,#reset:focus-visible{border-color:var(--acc);color:var(--acc);outline:none}
-.shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:2px 28px;padding:18px 0 26px;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule)}
-.bar{display:grid;grid-template-columns:minmax(0,10.5em) minmax(0,1fr) 2.2em;align-items:center;gap:10px;min-height:34px;padding:2px 6px;margin:0 -6px;border:0;border-radius:6px;background:none;color:var(--ink);font:14px Inter,sans-serif;text-align:left;cursor:pointer}
-.bar:hover{background:var(--accbg)}
-.bar:focus-visible{outline:2px solid var(--acc)}
-.bar .lab{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.bar .trk{height:10px;background:var(--rule);border-radius:2px;overflow:hidden}
-.bar .fill{display:block;height:100%;background:color-mix(in srgb,var(--acc) 55%,transparent);transition:width .3s}
-.bar .n{text-align:right;font-variant-numeric:tabular-nums;color:var(--mute)}
-.bar.on{background:var(--accbg)}
-.bar.on .lab{color:var(--acc);font-weight:600}
-.bar.on .fill{background:var(--acc)}
-.bar.dim{opacity:.4}
-.status{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;color:var(--mute);font-size:14px;padding:14px 0 4px}
-.cat{padding:22px 0 8px}
-.cat h2{font:600 26px/1.1 Spectral,Georgia,serif;margin:0 0 6px;display:flex;align-items:baseline;gap:10px}
-.cat h2 small{font:500 14px Inter,sans-serif;color:var(--mute)}
-.list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 36px}
-.item{padding:14px 0;border-top:1px solid var(--rule)}
-.item a{font:600 19px/1.25 Spectral,Georgia,serif;color:var(--ink);text-decoration:none}
-.item a:hover,.item a:focus-visible{color:var(--acc);text-decoration:underline;text-underline-offset:3px;outline:none}
-.dom{display:block;font-size:13px;color:var(--mute);margin:2px 0 4px;overflow-wrap:anywhere}
-.item p{margin:0;font-size:15px;line-height:1.5}
-.gone{display:inline-block;font:500 12px/1 Inter,sans-serif;color:var(--tag);background:var(--tagbg);padding:4px 7px;border-radius:4px;margin-left:8px;vertical-align:3px}
-.item.old a{color:var(--mute)}
-mark{background:var(--accbg);color:var(--acc);border-radius:2px}
-.empty{padding:40px 0;color:var(--mute);font-size:17px}
-footer{margin-top:40px;padding:22px 0 40px;border-top:2px solid var(--ink);color:var(--mute);font-size:14px}
-@media(prefers-reduced-motion:reduce){.bar .fill{transition:none}}
-@media(max-width:600px){.cat h2{font-size:23px}.bar{grid-template-columns:minmax(0,9em) minmax(0,1fr) 2em}}
-</style>
-</head>
-<body>
-<div class="wrap">
-<header>
-<h1>Carlos's tool index</h1>
-<p class="lede">Apps, sites and utilities I've bookmarked over the years, sorted by what they do. Each has one plain line on what it is. Pick a shelf below or search.</p>
-<div class="controls">
-<input id="q" type="search" placeholder="Search names, descriptions or sites" aria-label="Search tools" autocomplete="off">
-<label class="tog"><input id="showOld" type="checkbox"> Show discontinued</label>
-<button id="reset" type="button">Show all</button>
-</div>
-</header>
-<nav class="shelf" id="shelf" aria-label="Categories"></nav>
-<div class="status"><span id="count" aria-live="polite"></span><span id="note"></span></div>
-<main id="out"></main>
-<footer>Descriptions written November 2026. Services marked discontinued are kept for reference; links may no longer work.</footer>
-</div>
-<script>
-{
-const DATA = [["Hermes Agent","https://hermes-agent.nousresearch.com/","AI","Open-source personal AI agent from Nous Research that connects to your messaging apps and learns as it works.","hermes-agent.nousresearch.com",0],["Paperclip","https://paperclip.ing/","AI","Platform for running teams of AI agents as a company, with org charts, budgets, goals and governance.","paperclip.ing",0],["NotebookLM","https://notebooklm.google/","AI","Google's AI research assistant: upload sources and get summaries, answers, study guides and audio overviews.","notebooklm.google",0],["Open WebUI","https://openwebui.com/","AI","Self-hosted, open-source chat interface for local and cloud AI models, extensible with plugins and tools.","openwebui.com",0],["QuiverAI","https://app.quiver.ai/","AI","AI tool that generates and edits production-ready SVG vector graphics from text prompts or images.","app.quiver.ai",0],["Snips","https://snips.ai","AI","Private, on-device voice assistant platform. Discontinued after Sonos acquired it in 2019.","snips.ai",1],["Zoom.ai","https://zoom.ai","AI","AI assistant for scheduling meetings and automating routine office tasks. The domain now hosts an unrelated site.","zoom.ai",0],["Basic TTS","https://basictts.com/","Audio & Video","Free online text-to-speech converter with natural-sounding English voices.","basictts.com",0],["Jellyfin","https://jellyfin.org/","Audio & Video","Free, open-source media server to stream your own movies, TV, music and photos to any device.","jellyfin.org",0],["Voicebox","https://voicebox.sh/","Audio & Video","Free, open-source, local-first app for voice cloning and speech generation.","voicebox.sh",0],["Spotify Dedup","https://spotify-dedup.com/","Audio & Video","Finds and removes duplicate songs from your Spotify playlists and Liked Songs.","spotify-dedup.com",0],["Unscreen","https://www.unscreen.com","Audio & Video","Removes the background from videos automatically, online, without a green screen.","unscreen.com",0],["VLC","http://www.videolan.org/vlc/index.es.html","Audio & Video","Free, open-source media player that plays almost any video or audio format, on every platform.","videolan.org",0],["Spotify","https://www.spotify.com/es","Audio & Video","Music and podcast streaming service with millions of songs; free with ads or paid Premium.","spotify.com",0],["Balabolka","http://www.cross-plus-a.com/balabolka.htm","Audio & Video","Free Windows text-to-speech app that reads text aloud and saves it as audio files.","cross-plus-a.com",0],["Subsonic","http://www.subsonic.org/pages/index.jsp","Audio & Video","Self-hosted media streamer to play your music and video collection from anywhere.","subsonic.org",0],["Transcribe","http://transcribe.wreally.com","Audio & Video","Online tool to transcribe audio and video to text, with automatic transcription and manual editing aids.","transcribe.wreally.com",0],["Audacity","http://audacity.sourceforge.net/?lang=es","Audio & Video","Free, open-source multi-track audio editor and recorder for Windows, Mac and Linux.","audacity.sourceforge.net",0],["ReadSpeaker","http://www.readspeaker.com/es","Audio & Video","Text-to-speech service that adds read-aloud audio to websites, documents and apps.","readspeaker.com",0],["Tines","https://www.tines.com","Automation & No-code","No-code workflow automation platform, popular with security and IT teams, for automating repetitive processes.","tines.com",0],["Retool","https://retool.com","Automation & No-code","Low-code platform to build internal tools, dashboards and workflows on top of your databases and APIs.","retool.com",0],["Makerpad","https://www.makerpad.co","Automation & No-code","Tutorials and community for building apps and businesses with no-code tools (acquired by Zapier).","makerpad.co",0],["Huginn","https://github.com/cantino/huginn","Automation & No-code","Open-source, self-hosted system for creating agents that monitor the web and act on your behalf, like a private IFTTT.","github.com",0],["IFTTT","https://ifttt.com","Automation & No-code","Simple automation service that connects apps and smart devices with 'if this, then that' applets.","ifttt.com",0],["Zapier","https://zapier.com","Automation & No-code","Workflow automation that connects 6,000+ apps so tasks run automatically between them.","zapier.com",0],["FiveFilters","http://fivefilters.org","Bookmarks & RSS","Open-source tools for working with web content: full-text RSS, article extraction and feed creation.","fivefilters.org",0],["Instapaper","https://www.instapaper.com/u","Bookmarks & RSS","Read-it-later service that saves web articles in a clean, readable format across devices and Kindle.","instapaper.com",0],["Pinboard","https://www.pinboard.in/u:crodrigoturner","Bookmarks & RSS","Minimal, paid, ad-free bookmarking service with tags and optional page archiving.","pinboard.in",0],["Dropmark","http://dropmark.com","Bookmarks & RSS","Organizes links, files and notes into visual collections that you can keep private or share.","dropmark.com",0],["Feedly","http://feedly.com","Bookmarks & RSS","RSS reader to follow websites, blogs and newsletters in one feed, with AI topic monitoring.","feedly.com",0],["Miniflux","http://miniflux.net","Bookmarks & RSS","Minimalist, open-source RSS reader, self-hosted or as a paid hosted service.","miniflux.net",0],["Feed My Inbox","http://www.feedmyinbox.com","Bookmarks & RSS","Sends updates from RSS feeds or websites to your email inbox.","feedmyinbox.com",0],["Holded","https://www.holded.com","Business & Finance","Spanish all-in-one business software for SMEs: invoicing, accounting, inventory, CRM and projects.","holded.com",0],["Zoho","https://www.zoho.com","Business & Finance","Suite of 55+ cloud business apps: CRM, mail, books, projects, HR and more.","zoho.com",0],["Expensify","https://www.expensify.com","Business & Finance","Expense management app that scans receipts and automates expense reports, bills and invoices.","expensify.com",0],["Anfix","http://anfix.com/facturacion-empresas-y-autonomos","Business & Finance","Spanish online invoicing and accounting software for businesses and freelancers (autónomos).","anfix.com",0],["Business Model Canvas","http://www.businessmodelgeneration.com/canvas","Business & Finance","Home of the Business Model Canvas, a one-page template for designing and testing business models.","businessmodelgeneration.com",0],["Shopify","http://www.shopify.com/examples/electronics-templates","Business & Finance","E-commerce platform to build and run an online store; this link shows example stores and themes.","shopify.com",0],["Livestorm","https://app.livestorm.co/#/login?redirect=/events","Communication","Browser-based platform for hosting webinars, virtual events and online meetings.","app.livestorm.co",0],["Honey","https://honey.is","Communication","Social intranet for internal company communication, announcements and employee engagement.","honey.is",0],["Rocket.Chat","https://rocket.chat","Communication","Free, open-source team chat that you can self-host for full control of your data.","rocket.chat",0],["Discourse","https://blog.discourse.org/2014/04/install-discourse-in-under-30-minutes","Communication","Guide to installing Discourse, the open-source forum and community discussion platform, in under 30 minutes.","blog.discourse.org",0],["Zulip","https://www.zulip.org/index.html","Communication","Open-source team chat organized into topic-based threads for focused, asynchronous conversations.","zulip.org",0],["Slack","https://slack.com","Communication","Team messaging app with channels, direct messages, huddles and thousands of integrations.","slack.com",0],["Postatic","http://www.postatic.com/admin/hello/welcome","Communication","Service for running email-based mailing lists and newsletters for groups (details unverified).","postatic.com",0],["Zopim","https://www.zopim.com","Communication","Live chat widget for customer support on websites; now part of Zendesk.","zopim.com",0],["Intercom","https://www.intercom.io","Communication","Customer service platform combining AI chatbot, live chat, help desk and help center.","intercom.io",0],["LINE","http://line.naver.jp/en","Communication","Messaging app popular in Japan and Asia, with free calls, stickers, payments and services.","line.naver.jp",0],["TablePlus","https://tableplus.com","Data & Analytics","Native database client for Mac and Windows to query and edit MySQL, PostgreSQL, SQLite, Redis and more.","tableplus.com",0],["Power BI","https://powerbi.microsoft.com/en-us","Data & Analytics","Microsoft's business intelligence tool for building interactive reports and dashboards from your data.","powerbi.microsoft.com",0],["Airtable","https://airtable.com","Data & Analytics","Spreadsheet-database hybrid for building custom apps, trackers and workflows without code.","airtable.com",0],["Tabula","http://tabula.technology","Data & Analytics","Free, open-source tool that extracts tables from PDF files into CSV or Excel.","tabula.technology",0],["Franchise","https://franchise.cloud/app","Data & Analytics","Free online SQL notebook to connect to databases, run queries and visualize results.","franchise.cloud",0],["Gigraph","https://gigraph.io","Data & Analytics","Excel add-in that turns spreadsheet data into interactive network graphs.","gigraph.io",0],["Tableau","http://www.tableau.com","Data & Analytics","Visual analytics and business intelligence platform for exploring data and sharing dashboards.","tableau.com",0],["Transformy","https://www.transformy.io/#/","Data & Analytics","Transforms and reformats text data by example: show one output and it converts the rest.","transformy.io",0],["Datavisualization.ch Selected Tools","http://selection.datavisualization.ch","Data & Analytics","Curated list of recommended data visualization tools, libraries and resources.","selection.datavisualization.ch",0],["Stitch","https://stitch.withgoogle.com/","Design & Images","Google Labs AI tool that generates UI designs and front-end code for mobile and web apps from prompts.","stitch.withgoogle.com",0],["Savee","https://savee.it/","Design & Images","Visual bookmarking platform to save, organize and share design inspiration.","savee.it",0],["Figma","https://www.figma.com","Design & Images","Collaborative, browser-based interface design tool for UI design, prototyping and developer handoff.","figma.com",0],["Eagle","https://eagle.cool/","Design & Images","Desktop app to collect and organize reference images, screenshots and design assets in one library.","eagle.cool",0],["diagrams.net","https://app.diagrams.net/#G1Jw8PIsMgHhK95Dxhiywx8WF4TWZAzCpe","Design & Images","Free online diagram editor (draw.io) for flowcharts, org charts, UML, network and ER diagrams.","app.diagrams.net",0],["Dimensions","https://www.dimensions.com","Design & Images","Reference database of dimensioned drawings showing standard sizes of everyday objects and spaces.","dimensions.com",0],["Sketch","https://www.sketch.com","Design & Images","Mac app for UI and digital design, with prototyping, collaboration and developer handoff.","sketch.com",0],["RoboFont","https://doc.robofont.com","Design & Images","Mac font editor for professional type design, built on the UFO format and scriptable with Python.","doc.robofont.com",0],["TinEye","https://www.tineye.com","Design & Images","Reverse image search engine: find where an image appears online and its other versions.","tineye.com",0],["Inkscape","https://inkscape.org","Design & Images","Free, open-source vector graphics editor for Windows, Mac and Linux, an alternative to Illustrator.","inkscape.org",0],["remove.bg","https://www.remove.bg","Design & Images","Removes image backgrounds automatically in seconds with one click.","remove.bg",0],["Photopea","https://www.photopea.com","Design & Images","Free browser-based image editor similar to Photoshop; opens PSD, XCF, Sketch and other files.","photopea.com",0],["PicMonkey","https://www.picmonkey.com/es","Design & Images","Online photo editor and graphic design tool with templates for social media and marketing.","picmonkey.com",0],["Paint.NET","https://www.getpaint.net","Design & Images","Free image and photo editor for Windows, with layers, effects and plugins.","getpaint.net",0],["Adobe Color","https://color.adobe.com","Design & Images","Adobe's free tool to create, explore and extract color palettes and harmony schemes.","color.adobe.com",0],["Balsamiq","http://www.balsamiq.com","Design & Images","Low-fidelity wireframing tool for sketching app and website layouts quickly.","balsamiq.com",0],["Lovely Charts","http://my.lovelycharts.com","Design & Images","Online diagramming tool for flowcharts, sitemaps and organization charts (likely discontinued).","my.lovelycharts.com",1],["Visual.ly","http://visual.ly","Design & Images","Marketplace and gallery for infographics and visual content created by freelance designers.","visual.ly",0],["Fly.io","https://fly.io/","Dev & Hosting","Platform for deploying apps and databases on servers close to users worldwide.","fly.io",0],["Electron","https://www.electronjs.org/","Dev & Hosting","Framework to build cross-platform desktop apps with JavaScript, HTML and CSS.","electronjs.org",0],["JS Visualizer 9000","https://www.jsv9000.app/","Dev & Hosting","Interactive visualizer that shows how the JavaScript event loop, call stack and task queues work.","jsv9000.app",0],["CodeSandbox","https://codesandbox.io/","Dev & Hosting","Cloud development environment to code, run and share web projects in the browser.","codesandbox.io",0],["Upstash","https://upstash.com/","Dev & Hosting","Serverless Redis, vector database, queues and workflows with pay-per-request pricing.","upstash.com",0],["Cloudflare CDN","https://www.cloudflare.com/es-es/application-services/products/cdn/","Dev & Hosting","Cloudflare's content delivery network that speeds up and protects websites by caching content globally.","cloudflare.com",0],["Vercel","https://vercel.com/home","Dev & Hosting","Platform for deploying and hosting front-end and Next.js web apps, with previews and serverless functions.","vercel.com",0],["Tower","https://www.git-tower.com/windows","Dev & Hosting","Git client for Mac and Windows with a visual interface for commits, branches and merges.","git-tower.com",0],["CodePen","http://codepen.io","Dev & Hosting","Online code editor and community for building and sharing HTML, CSS and JavaScript snippets.","codepen.io",0],["Sublime Text","https://www.sublimetext.com","Dev & Hosting","Fast, lightweight code and text editor for Mac, Windows and Linux.","sublimetext.com",0],["Panic","http://www.panic.com","Dev & Hosting","Maker of polished Mac and iOS apps for developers (Nova, Transmit, Prompt) and the Playdate console.","panic.com",0],["Industry Standard Tools","https://industrystandard.tools/","Directories & Lists","Community directory of the tools that became the industry standard in each profession.","industrystandard.tools",0],["Tool Finder","https://toolfinder.com/","Directories & Lists","Directory comparing 750+ productivity tools, with reviews, guides and deals.","toolfinder.com",0],["OSINT4ALL","https://start.me/p/L1rEYQ/osint4all?locale=es&__readwiseLocation=","Directories & Lists","Start.me page collecting OSINT (open-source intelligence) tools for researchers of all levels.","start.me",0],["Essential Tools for Programmers (Digital Inspiration)","https://www.labnol.org/internet/useful-tools-for-programmers/29227","Directories & Lists","Digital Inspiration list of essential online tools for programmers.","labnol.org",0],["Best Online Tools to Analyze a Website (Digital Inspiration)","https://www.labnol.org/internet/tools/best-online-tools-for-webmasters-know-everything-about-websites/2744","Directories & Lists","Digital Inspiration guide to online tools that reveal everything about a website: hosting, traffic, tech and more.","labnol.org",0],["27 Apps Designers Can't Live Without (Co.Design)","http://www.fastcodesign.com/3047706/27-apps-designers-cant-live-without","Directories & Lists","Fast Company Co.Design article listing 27 apps designers recommend.","fastcodesign.com",0],["One Thing Well","http://onethingwell.org/page/5","Directories & Lists","Blog featuring simple, focused software that does one thing well, on any platform.","onethingwell.org",0],["rrrepo","https://rrrepo.co/repo/Startups","Directories & Lists","Curated repository of resources and tools for startups.","rrrepo.co",0],["Google Products","http://www.google.es/intl/es/about/products","Directories & Lists","Directory of all Google products and services.","google.es",0],["Buttondown","https://buttondown.email","Email","Simple newsletter platform for writing, sending and growing an email newsletter.","buttondown.email",0],["FollowUpThen","https://www.followupthen.com","Email","Email reminder service: send or CC an address like 3days@followupthen.com to get a follow-up later.","followupthen.com",0],["Gmelius","http://gmelius.com/#get-it","Email","Gmail add-on for shared inboxes, email automation, templates and team collaboration.","gmelius.com",0],["Unroll.me","http://beta.unroll.me","Email","Unsubscribes you from unwanted emails and bundles the rest into a daily digest.","beta.unroll.me",0],["Boomerang","http://www.boomeranggmail.com","Email","Gmail and Outlook add-on to schedule emails, set reminders and book meetings.","boomeranggmail.com",0],["FocusMe","https://focusme.com","Focus & Time","Blocks or limits distracting websites and apps on Windows, Mac and Android.","focusme.com",0],["Freedom","https://freedom.to","Focus & Time","Blocks distracting websites and apps across all your devices at the same time.","freedom.to",0],["Harvest","https://www.getharvest.com","Focus & Time","Time tracking with reporting and online invoicing for teams and freelancers.","getharvest.com",0],["RescueTime","https://www.rescuetime.com","Focus & Time","Tracks time spent on apps and websites automatically to show your productivity habits.","rescuetime.com",0],["SurveyMonkey","https://surveymonkey.com","Forms & Surveys","Online survey and form tool for collecting feedback and analyzing results.","surveymonkey.com",0],["Wufoo","http://www.wufoo.com.mx","Forms & Surveys","Online form builder for registration, contact, payment and survey forms.","wufoo.com.mx",0],["Doodle","http://doodle.com/es","Forms & Surveys","Scheduling tool for finding a meeting time with a group by polling availability.","doodle.com",0],["Polldaddy","http://polldaddy.com/home","Forms & Surveys","Online tool for creating surveys, polls, quizzes and ratings (now Crowdsignal).","polldaddy.com",0],["Google Public DNS","https://google-public-dns.appspot.com/cache","Networking","Google's free public DNS service; this page flushes Google's DNS cache for a domain.","google-public-dns.appspot.com",0],["CA App Synthetic Monitor Ping","https://asm.ca.com/en/ping.php","Networking","Online ping test from monitoring stations worldwide to check if a host is reachable (likely discontinued).","asm.ca.com",1],["Wireshark","https://www.wireshark.org","Networking","Free, open-source network protocol analyzer for capturing and inspecting network traffic.","wireshark.org",0],["Fing","https://play.google.com/store/apps/details?hl=es&id=com.overlook.android.fing","Networking","Mobile network scanner that shows who's on your Wi-Fi and detects intruders and vulnerabilities.","play.google.com",0],["EasyTether","https://play.google.com/store/apps/details?hl=es&id=com.mstream.easytether_polyclef","Networking","Android app that shares your phone's internet connection with a computer via USB, without root.","play.google.com",0],["Normal Tools","https://www.normaltools.com/?ref=mattrutherford.co.uk","Online Utilities","193 simple online calculators, converters, checkers, generators and hardware tests. No account needed.","normaltools.com",0],["CopyChar","https://copychar.cc","Online Utilities","Find and copy special characters and symbols to your clipboard with one click.","copychar.cc",0],["Free Online OCR","http://www.free-ocr.com","Online Utilities","Free online OCR that extracts text from images and scanned PDFs.","free-ocr.com",0],["E.gg Timer","http://e.ggtimer.com","Online Utilities","Simple online countdown timer; set times directly in the URL and bookmark them.","e.ggtimer.com",0],["CopyPasteCharacter","http://copypastecharacter.com","Online Utilities","Copy special characters and symbols to the clipboard with one click.","copypastecharacter.com",0],["goo.gl","http://goo.gl","Online Utilities","Google's URL shortener. Discontinued; existing short links stopped working in 2025.","goo.gl",1],["Dawarich","https://dawarich.app/docs/self-hosting/introduction/","Other","Self-hosted location history tracker, an open-source alternative to Google Timeline (setup guide).","dawarich.app",0],["Revert","https://revert.io","Other","Service at revert.io (purpose unverified; check whether still active).","revert.io",0],["Amazon","http://www.amazon.es","Other","Amazon Spain: online store for electronics, books, home goods and almost everything else.","amazon.es",0],["Forecast.io","http://forecast.io","Other","Forecast.io / Dark Sky hyperlocal weather. Discontinued; features moved to Apple Weather.","forecast.io",1],["TwentyFive Squares","http://twentyfivesquares.com/press","Other","Site at twentyfivesquares.com (purpose unverified; possibly defunct).","twentyfivesquares.com",1],["Flightradar24","http://www.flightradar24.com","Other","Live flight tracker showing planes in real time on a map, with flight status and airport info.","flightradar24.com",0],["Pi-hole","https://pi-hole.net/","Privacy & Security","Network-wide ad blocker that runs on a Raspberry Pi or server and filters ads for every device.","pi-hole.net",0],["Keybase","https://keybase.io","Privacy & Security","Encrypted chat, file sharing and identity verification using public keys.","keybase.io",0],["Sandboxie","http://www.sandboxie.com","Privacy & Security","Sandbox for Windows that runs programs isolated so they can't change your system. Now free and open source.","sandboxie.com",0],["Hola","http://hola.org","Privacy & Security","VPN-style browser extension that unblocks region-locked websites and content.","hola.org",0],["Adblock Plus","https://adblockplus.org/es/chrome","Privacy & Security","Browser extension that blocks ads, pop-ups and trackers.","adblockplus.org",0],["JustDeleteMe","http://justdelete.me","Privacy & Security","Directory of direct links to delete your accounts from web services, rated by difficulty.","justdelete.me",0],["Lookout","https://www.lookout.com","Privacy & Security","Mobile security platform that protects phones from phishing, malware and data breaches.","lookout.com",0],["LastPass","https://lastpass.com","Privacy & Security","Password manager that generates and stores strong passwords in an encrypted vault.","lastpass.com",0],["Nova","https://nova.lightmode.io/","Productivity & Notes","Spatial canvas for personal notes and ideas, with linked cards, AI cards and local data storage.","nova.lightmode.io",0],["PhraseExpress","http://www.phraseexpress.com","Productivity & Notes","PhraseExpress: text expander that inserts snippets and templates from short abbreviations.","phraseexpress.com",0],["Coda","https://coda.io/welcome","Productivity & Notes","All-in-one collaborative doc that combines documents, tables and apps for teams.","coda.io",0],["Beeftext","https://beeftext.org","Productivity & Notes","Free, open-source text expander for Windows that replaces keywords with snippets.","beeftext.org",0],["Station","https://getstation.com","Productivity & Notes","Desktop app that combines all your web apps into one window (discontinued).","getstation.com",1],["Joplin","https://joplin.cozic.net","Productivity & Notes","Free, open-source note-taking app with Markdown, sync and end-to-end encryption.","joplin.cozic.net",0],["Evernote","https://evernote.com/intl/es","Productivity & Notes","Note-taking app to capture ideas, web clips and to-dos, with search and sync across devices.","evernote.com",0],["Simplenote","https://app.simplenote.com/signin","Productivity & Notes","Free, simple note-taking app with tags, instant search and sync across devices.","app.simplenote.com",0],["Shrib","http://shrib.com","Productivity & Notes","Simple online notepad: write and share notes in the browser, no login required.","shrib.com",0],["Microsoft Office Online","https://www.office.com/start/default.aspx","Productivity & Notes","Free online versions of Word, Excel, PowerPoint and OneNote, saved to OneDrive.","office.com",0],["Todo.txt","http://todotxt.com","Productivity & Notes","Plain-text format and tools for keeping your to-do list in a simple todo.txt file.","todotxt.com",0],["Apache OpenOffice","http://www.openoffice.org/es","Productivity & Notes","Free, open-source office suite: word processor, spreadsheet, presentations, drawing and database.","openoffice.org",0],["MindMeister","http://www.mindmeister.com/es","Productivity & Notes","Online mind mapping tool for brainstorming and planning, with real-time collaboration.","mindmeister.com",0],["Asana","http://asana.com","Project Management","Project and task management for teams, with lists, boards, timelines and goals.","asana.com",0],["TeamGantt","http://teamgantt.com","Project Management","Online Gantt chart tool for planning projects with drag-and-drop scheduling.","teamgantt.com",0],["Trello","https://trello.com","Project Management","Kanban boards with cards and lists for organizing tasks and team projects.","trello.com",0],["Wikiwand","https://www.wikiwand.com","Reading & Learning","Modern, cleaner reading interface for Wikipedia on web and mobile.","wikiwand.com",0],["Blinkist","https://www.blinkist.com","Reading & Learning","Short summaries of nonfiction books in text and audio, readable in about 15 minutes.","blinkist.com",0],["BeeLine Reader","http://www.beelinereader.com","Reading & Learning","Adds color gradients to lines of text to make reading faster and easier.","beelinereader.com",0],["Clipped","http://clipped.me","Reading & Learning","App that summarizes news articles into short key points (likely discontinued).","clipped.me",1],["SMMRY","http://smmry.com","Reading & Learning","Free tool that summarizes articles, web pages and text into a few key sentences.","smmry.com",0],["Spreeder","http://www.spreeder.com","Reading & Learning","Free online speed-reading tool that flashes words one at a time to boost reading speed.","spreeder.com",0],["Mendeley","http://www.mendeley.com","Reading & Learning","Reference manager for organizing research papers, annotating PDFs and generating citations.","mendeley.com",0],["Summly","http://summly.com","Reading & Learning","News summarization app bought by Yahoo in 2013. Discontinued; the link now goes to Yahoo.","summly.com",1],["Social Media Stream","http://www.socialstream.io","Social & Marketing","Tool to aggregate social media feeds and embed them on websites (details unverified).","socialstream.io",0],["Meetup","http://www.meetup.com","Social & Marketing","Find and join local groups and events based on your interests.","meetup.com",0],["Outbrain","http://www.outbrain.com","Social & Marketing","Content recommendation and native advertising network for publishers and marketers.","outbrain.com",0],["The Personal Page","http://thepersonalpage.me","Social & Marketing","Service for creating a simple personal landing page (details unverified; possibly defunct).","thepersonalpage.me",1],["Summify","http://summify.com","Social & Marketing","Daily email digest of top news from your social networks. Discontinued after Twitter acquired it in 2012.","summify.com",1],["ThinkUp","http://thinkupapp.com","Social & Marketing","Insights and analytics on your social media activity. Discontinued in 2016.","thinkupapp.com",1],["InMaps","http://inmaps.linkedinlabs.com/network","Social & Marketing","LinkedIn Labs tool that visualized your professional network as a color-coded map. Discontinued.","inmaps.linkedinlabs.com",1],["Buffer","http://bufferapp.com","Social & Marketing","Schedule and publish social media posts, with analytics and engagement tools.","bufferapp.com",0],["Everything","https://www.voidtools.com/es-es/","System & Files","Instant file and folder search for Windows that indexes your drives in seconds.","voidtools.com",0],["MediaSorter","https://mediasorter.com/download","System & Files","Sorts photos and videos into folders automatically by date taken (EXIF) and removes duplicates.","mediasorter.com",0],["Converter for Google Drive","https://convertdrive.flowsoft7.com/","System & Files","Converts documents between formats using Google Drive, with no third-party server.","convertdrive.flowsoft7.com",0],["Find and Replace","http://findandreplace.io/download","System & Files","Tool for finding and replacing text across many files at once.","findandreplace.io",0],["Magic Utilities","https://magicutilities.net","System & Files","Windows drivers for Apple Magic Mouse, Keyboard and Trackpad, adding scrolling, gestures and media keys.","magicutilities.net",0],["BitTorrent","https://www.bittorrent.com/lang/es","System & Files","Peer-to-peer client for downloading and sharing files via the BitTorrent protocol.","bittorrent.com",0],["Chrome","https://www.google.es/chrome/browser/desktop/index.html","System & Files","Google's fast, secure web browser for desktop and mobile.","google.es",0],["7-Zip","http://www.7-zip.org","System & Files","Free, open-source file archiver with high compression; opens ZIP, RAR, 7z and more.","7-zip.org",0],["File Juggler","https://www.filejuggler.com","System & Files","Automates file management on Windows: watches folders and moves, renames or sorts files by rules.","filejuggler.com",0],["YouTransfer","http://www.youtransfer.io","System & Files","Self-hosted, open-source file transfer service, similar to WeTransfer.","youtransfer.io",0],["Fluid","http://fluidapp.com","System & Files","Turns any website into a standalone Mac app.","fluidapp.com",0],["Vysor","http://www.vysor.io","System & Files","Mirrors and controls your Android phone from your computer.","vysor.io",0],["f.lux","https://justgetflux.com","System & Files","Adjusts your screen's color temperature at night to reduce blue light.","justgetflux.com",0],["DesktopListView","https://code.google.com/p/desktoplistview","System & Files","Windows tool that shows desktop icons in a list view instead of a grid.","code.google.com",0],["WeTransfer","https://www.wetransfer.com","System & Files","Send large files online for free, no account needed.","wetransfer.com",0],["Pushbullet","https://www.pushbullet.com","System & Files","Syncs notifications, links, files and SMS between your phone and computer.","pushbullet.com",0],["CCleaner","https://www.piriform.com/ccleaner","System & Files","Cleans junk files and browser data and optimizes PC performance.","piriform.com",0],["ReNamer","http://www.den4b.com/?x=products","System & Files","ReNamer: batch file renaming tool for Windows with flexible rules and previews.","den4b.com",0],["FileZilla","https://filezilla-project.org","System & Files","Free, open-source FTP/SFTP client and server for transferring files to web servers.","filezilla-project.org",0],["Recuva","http://www.piriform.com/recuva","System & Files","Free tool for recovering deleted files from hard drives, memory cards and USB drives.","piriform.com",0],["TeamViewer","http://www.teamviewer.com/es/index.aspx","System & Files","Remote desktop software for controlling computers and giving support remotely; free for personal use.","teamviewer.com",0],["MiniTool Partition Wizard","http://www.partitionwizard.com/free-partition-manager.html","System & Files","Free Windows partition manager to resize, merge, copy and convert disk partitions.","partitionwizard.com",0],["BrowserStack Responsive","https://www.browserstack.com/responsive","Web & SEO","Tests how a website looks on real devices and browsers at different screen sizes.","browserstack.com",0],["Semrush Traffic Analytics","https://www.semrush.com/lp/traffic-analytics-42/en?ref=15257571&refer_source=","Web & SEO","SEMrush tool for estimating any website's traffic, sources and audience.","semrush.com",0],["State of the Web (HTTP Archive)","https://httparchive.org/reports/state-of-the-web","Web & SEO","HTTP Archive report tracking long-term trends in web performance, technologies and standards.","httparchive.org",0],["PageSpeed Insights","https://developers.google.com/speed/pagespeed/insights","Web & SEO","Google tool that analyzes a page's speed and Core Web Vitals and suggests improvements.","developers.google.com",0],["BuiltWith","http://builtwith.com","Web & SEO","Shows which technologies a website is built with: CMS, analytics, hosting and more.","builtwith.com",0],["Down For Everyone Or Just Me","http://downforeveryoneorjustme.com","Web & SEO","Checks whether a website is down for everyone or just you.","downforeveryoneorjustme.com",0],["Sitebeam","http://sitebeam.net","Web & SEO","Website quality checker for accessibility, SEO, broken links and content issues.","sitebeam.net",0],["WooRank","http://www.woorank.com","Web & SEO","SEO audit tool that reviews a website and gives a score and recommendations.","woorank.com",0],["Eden","https://eden.so/","Writing","AI writing tool that studies what works in your niche and helps you write in your own voice.","eden.so",0],["Harper","https://writewithharper.com/","Writing","Free, open-source grammar and spell checker that runs offline on your device for privacy.","writewithharper.com",0],["LanguageTool","https://languagetool.org/es","Writing","AI grammar, style and spelling checker for Spanish, English and 30+ languages.","languagetool.org",0],["Writebook","https://once.com/writebook","Writing","Free, self-hosted app from 37signals (ONCE) for writing and publishing books on the web.","once.com",0],["Writage","http://www.writage.com","Writing","Word plugin to open, edit and save Markdown files in Microsoft Word.","writage.com",0],["Grammarly","https://www.grammarly.com","Writing","AI writing assistant that checks grammar, tone and clarity in any app or website.","grammarly.com",0],["PubPub","https://www.pubpub.org","Writing","Open-source platform for collaborative publishing of journals, books and research.","pubpub.org",0],["Liberio","http://liber.io","Writing","Turns Google Docs and Dropbox files into ebooks (likely discontinued).","liber.io",1]];
-const tools = DATA.map(([name,url,cat,desc,dom,old])=>({name,url,cat,desc,dom,old:!!old}));
-const cats = [...new Set(tools.map(t=>t.cat))].sort((a,b)=>a==='Other'?1:b==='Other'?-1:a.localeCompare(b));
-const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const hl = (s,q) => { const e = esc(s); if(!q) return e; const re = new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'); return e.replace(re,'<mark>$1</mark>'); };
-const slug = c => 'c-'+c.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-const q = document.getElementById('q'), showOld = document.getElementById('showOld');
-const shelf = document.getElementById('shelf'), out = document.getElementById('out');
-let active = null;
-try { showOld.checked = localStorage.getItem('ti-old')==='1'; } catch(e) {}
+---
+layout: page
+title: Tool index
+lang: en
+---
+{% comment %} tools live in _data/tools.json: name, url, cat, desc, dom (site shown) and old (discontinued) {% endcomment %}
+{% assign tools = site.data.tools | sort_natural: 'name' %}
+{% assign cats = tools | map: 'cat' | uniq | sort_natural %}
 
-function visible(){
-  const term = q.value.trim().toLowerCase();
-  return tools.filter(t => (showOld.checked || !t.old) && (!term || (t.name+' '+t.desc+' '+t.dom+' '+t.cat).toLowerCase().includes(term)));
-}
-function render(){
-  const term = q.value.trim();
-  const vis = visible();
-  const counts = Object.fromEntries(cats.map(c=>[c,vis.filter(t=>t.cat===c).length]));
-  const max = Math.max(1,...Object.values(counts));
-  shelf.innerHTML = cats.map(c=>`<button type="button" class="bar${active===c?' on':''}${active&&active!==c?' dim':''}" data-c="${esc(c)}" aria-pressed="${active===c}"><span class="lab">${esc(c)}</span><span class="trk"><span class="fill" style="width:${counts[c]/max*100}%"></span></span><span class="n">${counts[c]}</span></button>`).join('');
-  const shown = vis.filter(t=>!active||t.cat===active);
-  const groups = cats.filter(c=>!active||c===active).map(c=>[c,shown.filter(t=>t.cat===c).sort((a,b)=>a.name.localeCompare(b.name))]).filter(g=>g[1].length);
-  out.innerHTML = groups.length ? groups.map(([c,list])=>`<section class="cat" id="${slug(c)}"><h2>${esc(c)} <small>${list.length}</small></h2><ul class="list">${list.map(t=>`<li class="item${t.old?' old':''}"><a href="${esc(t.url)}" target="_blank" rel="noopener">${hl(t.name,term)}</a>${t.old?'<span class="gone">Discontinued</span>':''}<span class="dom">${hl(t.dom,term)}</span><p>${hl(t.desc,term)}</p></li>`).join('')}</ul></section>`).join('')
-    : `<p class="empty">No tools match “${esc(term)}”. Try a shorter word${showOld.checked?'':', or tick Show discontinued'}.</p>`;
-  const hidden = tools.filter(t=>t.old).length;
-  document.getElementById('count').textContent = `Showing ${shown.length} of ${tools.length} tools` + (active?` in ${active}`:'');
-  document.getElementById('note').textContent = showOld.checked ? '' : `${hidden} discontinued hidden`;
-}
-shelf.addEventListener('click', e => { const b = e.target.closest('.bar'); if(!b) return; active = active===b.dataset.c ? null : b.dataset.c; render(); if(active) out.scrollIntoView({behavior:'smooth',block:'start'}); });
-q.addEventListener('input', render);
-showOld.addEventListener('change', () => { try { localStorage.setItem('ti-old', showOld.checked?'1':'0'); } catch(e) {} render(); });
-document.getElementById('reset').addEventListener('click', () => { q.value=''; active=null; render(); });
-render();
-}
+<p>Apps, sites and utilities I've bookmarked over the years, sorted by what they do. Each has one plain line on what it is.</p>
+
+<div class="tool-controls">
+<input id="tool-search" type="search" placeholder="Search names, descriptions or sites" aria-label="Search tools" autocomplete="off">
+<label><input id="tool-old" type="checkbox"> Show discontinued</label>
+<button id="tool-reset" type="button">Show all</button>
+</div>
+
+<div class="tool-shelf" id="tool-shelf" role="group" aria-label="Categories">
+{% for cat in cats %}{% unless cat == 'Other' %}
+<button type="button" class="tool-cat" data-cat="{{ cat | escape }}" aria-pressed="false">{{ cat | escape }} <span></span></button>
+{% endunless %}{% endfor %}
+{% if cats contains 'Other' %}
+<button type="button" class="tool-cat" data-cat="Other" aria-pressed="false">Other <span></span></button>
+{% endif %}
+</div>
+
+<p class="tool-status"><span id="tool-count" aria-live="polite"></span> <span id="tool-note"></span></p>
+
+<div id="tool-groups">
+{% for cat in cats %}
+{% assign list = tools | where: 'cat', cat %}
+<div class="tool-group{% if cat == 'Other' %} tool-group-last{% endif %}" data-cat="{{ cat | escape }}">
+<h3>{{ cat | escape }} <span class="tool-total">{{ list.size }}</span></h3>
+<div class="news-table reading-table">
+<div class="news-head">
+<span>Tool</span>
+<span>What it is</span>
+</div>
+{% for tool in list %}
+<a class="news-row" href="{{ tool.url | escape }}" target="_blank" rel="noopener noreferrer"{% if tool.old %} data-old{% endif %}>
+<span class="news-title"><span class="tool-name">{{ tool.name | escape }}</span><span class="reading-author">{{ tool.dom | escape }}{% if tool.old %} · Discontinued{% endif %}</span></span>
+<span class="reading-idea">{{ tool.desc | escape }}</span>
+</a>
+{% endfor %}
+</div>
+</div>
+{% endfor %}
+</div>
+<p id="tool-empty" hidden></p>
+
+<p class="tool-status">Descriptions written November 2026. Services marked discontinued are kept for reference; links may no longer work.</p>
+
+<script>
+{% raw %}
+// search, category filter and discontinued toggle over the rows above
+(function () {
+  var search = document.getElementById("tool-search");
+  var showOld = document.getElementById("tool-old");
+  var empty = document.getElementById("tool-empty");
+  var list = function (sel, root) { return Array.from((root || document).querySelectorAll(sel)); };
+  var buttons = list(".tool-cat");
+  var active = null;
+  var groups = list(".tool-group").map(function (el) {
+    return {
+      el: el,
+      cat: el.dataset.cat,
+      total: el.querySelector(".tool-total"),
+      rows: list(".news-row", el).map(function (row) {
+        // the arrow is drawn by CSS on .reading-idea, so replacing its text is safe
+        var parts = list(".tool-name, .reading-author, .reading-idea", row).map(function (p) {
+          return { el: p, text: p.textContent };
+        });
+        var text = parts.map(function (p) { return p.text; }).join(" ") + " " + el.dataset.cat;
+        return { el: row, old: row.hasAttribute("data-old"), parts: parts, text: text.toLowerCase() };
+      })
+    };
+  });
+  var all = groups.reduce(function (n, g) { return n + g.rows.length; }, 0);
+  var old = list("#tool-groups [data-old]").length;
+  try { showOld.checked = localStorage.getItem("ti-old") === "1"; } catch (e) {}
+
+  // puts the text back with each match inside <mark>
+  function highlight(part, term) {
+    part.el.textContent = part.text;
+    if (!term) return;
+    var low = part.text.toLowerCase(), from = 0, at = low.indexOf(term);
+    if (at < 0) return;
+    part.el.textContent = "";
+    for (; at >= 0; at = low.indexOf(term, from)) {
+      var mark = document.createElement("mark");
+      mark.textContent = part.text.slice(at, at + term.length);
+      part.el.append(part.text.slice(from, at), mark);
+      from = at + term.length;
+    }
+    part.el.append(part.text.slice(from));
+  }
+
+  function render() {
+    var typed = search.value.trim(), term = typed.toLowerCase(), shown = 0;
+    groups.forEach(function (g) {
+      var count = 0;
+      g.rows.forEach(function (row) {
+        var match = (showOld.checked || !row.old) && (!term || row.text.indexOf(term) >= 0);
+        row.el.hidden = !match;
+        if (!match) return;
+        count++;
+        row.parts.forEach(function (p) { highlight(p, term); });
+      });
+      var open = count > 0 && (!active || g.cat === active);
+      g.el.hidden = !open;
+      g.total.textContent = count;
+      if (open) shown += count;
+      buttons.forEach(function (b) {
+        if (b.dataset.cat !== g.cat) return;
+        b.querySelector("span").textContent = count;
+        b.setAttribute("aria-pressed", String(active === g.cat));
+      });
+    });
+    document.getElementById("tool-count").textContent =
+      "Showing " + shown + " of " + all + " tools" + (active ? " in " + active : "") + ".";
+    document.getElementById("tool-note").textContent = showOld.checked ? "" : old + " discontinued hidden.";
+    empty.hidden = shown > 0;
+    empty.textContent = "No tools match “" + typed + "”" + (active ? " in " + active : "") +
+      ". Try a shorter word" + (showOld.checked ? "." : ", or tick Show discontinued.");
+  }
+
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () {
+      active = active === b.dataset.cat ? null : b.dataset.cat;
+      render();
+    });
+  });
+  search.addEventListener("input", render);
+  showOld.addEventListener("change", function () {
+    try { localStorage.setItem("ti-old", showOld.checked ? "1" : "0"); } catch (e) {}
+    render();
+  });
+  document.getElementById("tool-reset").addEventListener("click", function () {
+    search.value = "";
+    active = null;
+    render();
+  });
+  render();
+})();
+{% endraw %}
 </script>
-</body>
-</html>

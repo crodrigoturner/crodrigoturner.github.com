@@ -139,6 +139,8 @@ header {
     height: 100vh;
     box-sizing: border-box;
     overflow-y: auto;
+    /* a long email address wraps instead of adding a sideways scrollbar */
+    overflow-wrap: anywhere;
 }
 
 
@@ -959,18 +961,125 @@ a.news-row:hover {
     line-height: 1.4;
 }
 
-/* resources list: name over description, and category */
-.resources-table .news-head,
-.resources-table .news-row {
-    grid-template-columns: minmax(0, 3fr) minmax(0, 1.2fr);
-    gap: 16px;
-    line-height: 1.4;
-}
-
-.reading-author,
-.resource-description {
+.reading-author {
     display: block;
     color: var(--color-muted);
+}
+
+/* TOOL INDEX — /resources/, rows reuse the reading list table */
+.tool-controls,
+.tool-shelf,
+.tool-status {
+    font: 400 0.8em/1.7 "Berkeley Mono", sans-serif;
+}
+
+.tool-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    align-items: center;
+    margin: 20px 0;
+}
+
+.tool-controls input[type="search"] {
+    flex: 1 1 100%;
+    min-width: 0;
+    padding: 8px 0;
+    border: none;
+    border-bottom: 1px solid var(--news-line);
+    border-radius: 0;
+    background: none;
+    color: var(--color-text);
+    font: inherit;
+}
+
+.tool-controls label {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    cursor: pointer;
+}
+
+.tool-controls input[type="checkbox"] {
+    accent-color: var(--color-link);
+}
+
+.tool-controls button,
+.tool-cat {
+    padding: 4px 0;
+    border: none;
+    background: none;
+    color: var(--color-text);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.tool-controls button {
+    margin-left: auto;
+    text-decoration: underline;
+}
+
+.tool-shelf {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 0 24px;
+    padding: 10px 0;
+    border-top: 1px solid var(--news-line);
+    border-bottom: 1px solid var(--news-line);
+}
+
+.tool-cat {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.tool-cat:hover,
+.tool-controls button:hover {
+    opacity: .7;
+}
+
+.tool-cat[aria-pressed="true"] {
+    background: var(--color-highlight);
+}
+
+.tool-cat span,
+.tool-total,
+.tool-status {
+    color: var(--color-muted);
+}
+
+.tool-status {
+    margin: 10px 0 20px;
+}
+
+#tool-groups {
+    display: flex;
+    flex-direction: column;
+}
+
+.tool-group {
+    display: flow-root;
+    margin-bottom: 30px;
+}
+
+.tool-group-last {
+    order: 1;
+}
+
+.tool-group .reading-table {
+    margin-top: 0;
+}
+
+.tool-group .news-title,
+.tool-group .reading-idea {
+    overflow-wrap: anywhere;
+}
+
+.tool-group[hidden],
+.tool-group .news-row[hidden] {
+    display: none;
 }
 
 /* home link in the nav: a yellow dot instead of a label */
@@ -1056,12 +1165,6 @@ a.news-row:hover {
     .news-description,
     .news-category {
         display: none;
-    }
-
-    /* resources on phones: the category is hidden, so the name takes the full width */
-    .resources-table .news-head,
-    .resources-table .news-row {
-        grid-template-columns: minmax(0, 1fr);
     }
 
     /* the reading list keeps both columns on phones */
