@@ -13,7 +13,7 @@
 <a class="news-row archive-item" href="{{ post.url }}" data-search="{{ post.title | downcase | escape }} {{ post.tags | join: ' ' | downcase }}">
 <span class="news-title">{{ post.title }}</span>
 <span class="news-category">{{ post.tags | first | default: 'Note' | capitalize }}</span>
-<time class="news-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%d%m%Y' }}</time>
+<time class="news-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%d.%m.%Y' }}</time>
 </a>
 {% endfor %}
 </div>
@@ -52,9 +52,8 @@
   <h4>Lists</h4>
 <ul class="archive">
 
-<li class="archive-item"><a href="https://crodrigoturner.raindrop.page/cool-sites-69850228" target="_blank">Cool sites (Raindrop)</a></li>
-<li class="archive-item"><a href="https://crodrigoturner.raindrop.page/the-best-of-the-internet-62384300" target="_blank">The best of the internet (Raindrop)</a></li>
-<li class="archive-item"><a href="https://crodrigoturner.raindrop.page/tools-70533624" target="_blank">Tools</a></li>
+<li class="archive-item"><a href="https://crodrigoturner.raindrop.page/cool-sites-69850228" target="_blank">Cool sites</a></li>
+<li class="archive-item"><a href="https://crodrigoturner.raindrop.page/the-best-of-the-internet-62384300" target="_blank">The best of the internet</a></li>
 </ul>
 </div>
 
