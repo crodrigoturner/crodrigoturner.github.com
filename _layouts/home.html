@@ -49,8 +49,8 @@
 </div>
 
 <div class="archive-column">
-  <h4>Lists</h4>
-<ul class="archive">
+  <h4>Resources</h4>
+<ul class="archive" id="archive-resources">
 {% assign all_resources = site.resources | sort: 'title' %}
 {% for p in all_resources %}
 <li class="archive-item" data-search="{{ p.title | downcase | escape }}">
