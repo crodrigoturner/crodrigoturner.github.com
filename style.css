@@ -928,9 +928,12 @@ a.news-row:hover {
 
 
 
-.news-category,
-.news-date {
+.news-category {
     font-size: 0.9em;
+}
+
+.news-date {
+    font: 400 1em/1 "Berkeley Mono", sans-serif;
 }
 
 
