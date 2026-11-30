@@ -9,6 +9,11 @@ type: flow
 
 Updated as of May 2026.
 
+- TOC
+{:toc}
+
+### Apps and services
+
 - 📨 Mail Client: Gmail.com / Gmail app + EM client for work
 - 📮 Mail Server: Google  
 - 📝 Notes: Keep + Obsidian 
