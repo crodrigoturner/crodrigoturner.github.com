@@ -3,7 +3,7 @@ layout: page
 title: Tool index
 lang: en
 ---
-{% comment %} tools live in _data/tools.json: name, url, cat, desc, dom (site shown) and old (discontinued) {% endcomment %}
+{% comment %} tools live in _data/tools.json: name, url, cat, desc and dom (site shown) {% endcomment %}
 {% assign tools = site.data.tools | sort_natural: 'name' %}
 {% assign cats = tools | map: 'cat' | uniq | sort_natural %}
 
@@ -11,7 +11,6 @@ lang: en
 
 <div class="tool-controls">
 <input id="tool-search" type="search" placeholder="Search names, descriptions or sites" aria-label="Search tools" autocomplete="off">
-<label><input id="tool-old" type="checkbox"> Show discontinued</label>
 <button id="tool-reset" type="button">Show all</button>
 </div>
 
@@ -24,7 +23,7 @@ lang: en
 {% endif %}
 </div>
 
-<p class="tool-status"><span id="tool-count" aria-live="polite"></span> <span id="tool-note"></span></p>
+<p class="tool-status"><span id="tool-count" aria-live="polite"></span></p>
 
 <div id="tool-groups">
 {% for cat in cats %}
@@ -37,8 +36,8 @@ lang: en
 <span>What it is</span>
 </div>
 {% for tool in list %}
-<a class="news-row" href="{{ tool.url | escape }}" target="_blank" rel="noopener noreferrer"{% if tool.old %} data-old{% endif %}>
-<span class="news-title"><span class="tool-name">{{ tool.name | escape }}</span><span class="reading-author">{{ tool.dom | escape }}{% if tool.old %} · Discontinued{% endif %}</span></span>
+<a class="news-row" href="{{ tool.url | escape }}" target="_blank" rel="noopener noreferrer">
+<span class="news-title"><span class="tool-name">{{ tool.name | escape }}</span><span class="reading-author">{{ tool.dom | escape }}</span></span>
 <span class="reading-idea">{{ tool.desc | escape }}</span>
 </a>
 {% endfor %}
@@ -48,14 +47,13 @@ lang: en
 </div>
 <p id="tool-empty" hidden></p>
 
-<p class="tool-status">Descriptions written November 2026. Services marked discontinued are kept for reference; links may no longer work.</p>
+<p class="tool-status">Descriptions written November 2026. Some links may no longer work.</p>
 
 <script>
 {% raw %}
-// search, category filter and discontinued toggle over the rows above
+// search and category filter over the rows above
 (function () {
   var search = document.getElementById("tool-search");
-  var showOld = document.getElementById("tool-old");
   var empty = document.getElementById("tool-empty");
   var list = function (sel, root) { return Array.from((root || document).querySelectorAll(sel)); };
   var buttons = list(".tool-cat");
@@ -71,13 +69,11 @@ lang: en
           return { el: p, text: p.textContent };
         });
         var text = parts.map(function (p) { return p.text; }).join(" ") + " " + el.dataset.cat;
-        return { el: row, old: row.hasAttribute("data-old"), parts: parts, text: text.toLowerCase() };
+        return { el: row, parts: parts, text: text.toLowerCase() };
       })
     };
   });
   var all = groups.reduce(function (n, g) { return n + g.rows.length; }, 0);
-  var old = list("#tool-groups [data-old]").length;
-  try { showOld.checked = localStorage.getItem("ti-old") === "1"; } catch (e) {}
 
   // puts the text back with each match inside <mark>
   function highlight(part, term) {
@@ -100,7 +96,7 @@ lang: en
     groups.forEach(function (g) {
       var count = 0;
       g.rows.forEach(function (row) {
-        var match = (showOld.checked || !row.old) && (!term || row.text.indexOf(term) >= 0);
+        var match = !term || row.text.indexOf(term) >= 0;
         row.el.hidden = !match;
         if (!match) return;
         count++;
@@ -118,10 +114,9 @@ lang: en
     });
     document.getElementById("tool-count").textContent =
       "Showing " + shown + " of " + all + " tools" + (active ? " in " + active : "") + ".";
-    document.getElementById("tool-note").textContent = showOld.checked ? "" : old + " discontinued hidden.";
     empty.hidden = shown > 0;
     empty.textContent = "No tools match “" + typed + "”" + (active ? " in " + active : "") +
-      ". Try a shorter word" + (showOld.checked ? "." : ", or tick Show discontinued.");
+      ". Try a shorter word.";
   }
 
   buttons.forEach(function (b) {
@@ -131,10 +126,6 @@ lang: en
     });
   });
   search.addEventListener("input", render);
-  showOld.addEventListener("change", function () {
-    try { localStorage.setItem("ti-old", showOld.checked ? "1" : "0"); } catch (e) {}
-    render();
-  });
   document.getElementById("tool-reset").addEventListener("click", function () {
     search.value = "";
     active = null;

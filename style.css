@@ -982,7 +982,7 @@ a.news-row:hover {
 }
 
 .tool-controls input[type="search"] {
-    flex: 1 1 100%;
+    flex: 1 1 200px;
     min-width: 0;
     padding: 8px 0;
     border: none;
@@ -991,17 +991,6 @@ a.news-row:hover {
     background: none;
     color: var(--color-text);
     font: inherit;
-}
-
-.tool-controls label {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-    cursor: pointer;
-}
-
-.tool-controls input[type="checkbox"] {
-    accent-color: var(--color-link);
 }
 
 .tool-controls button,
@@ -1022,7 +1011,7 @@ a.news-row:hover {
 
 .tool-shelf {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(190px, 100%), 1fr));
     gap: 0 24px;
     padding: 10px 0;
     border-top: 1px solid var(--news-line);
