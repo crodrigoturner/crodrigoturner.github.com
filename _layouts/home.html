@@ -2,18 +2,16 @@
 {% include header.html %}
 <section class="home-grid">
 <article>
-<div class="news-table" id="archive-posts">
+<div class="news-table home-table" id="archive-posts">
 <div class="news-head" aria-hidden="true">
 <span>Title</span>
-<span>Category</span>
-<span>Date</span>
+<span>Excerpt</span>
 </div>
 {% assign all_posts = site.posts | sort: 'date' | reverse %}
 {% for post in all_posts %}
 <a class="news-row archive-item" href="{{ post.url }}" data-search="{{ post.title | downcase | escape }} {{ post.tags | join: ' ' | downcase }}">
 <span class="news-title">{{ post.title }}</span>
-<span class="news-category">{{ post.tags | first | default: 'Note' | capitalize }}</span>
-<time class="news-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%d.%m.%Y' }}</time>
+<span class="news-excerpt">{{ post.excerpt | strip_html | strip_newlines | truncatewords: 30 }}</span>
 </a>
 {% endfor %}
 </div>

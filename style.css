@@ -952,11 +952,13 @@ a.news-row:hover {
     opacity: 1;
 }
 
-/* reading list: same table as home, with title over author, and main idea */
+/* two-column tables: home (title, excerpt) and reading list (title over author, main idea) */
 .reading-table {
     margin-top: 40px;
 }
 
+.home-table .news-head,
+.home-table .news-row,
 .reading-table .news-head,
 .reading-table .news-row {
     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
@@ -1159,13 +1161,16 @@ a.news-row:hover {
         display: none;
     }
 
-    /* the reading list keeps both columns on phones */
+    /* home and the reading list keep both columns on phones */
+    .home-table .news-head,
+    .home-table .news-row,
     .reading-table .news-head,
     .reading-table .news-row {
         grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
         gap: 10px;
     }
 
+    .home-table .news-head span:nth-child(n),
     .reading-table .news-head span:nth-child(n) {
         display: block;
     }
