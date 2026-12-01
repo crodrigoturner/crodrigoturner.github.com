@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Things are...
-excerpt: We have chosen this world
+excerpt: We have chosen this world.
 lang: en
 tags: thoughts
 type: flow

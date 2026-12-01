@@ -3,7 +3,7 @@ layout: post
 title: A simple path to a good life
 lang: en
 tags: systems
-excerpt: Easy ste
+excerpt: Easy steps to improvement.
 type: stock
 ---
 

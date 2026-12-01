@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Crap based economy
-excerpt: buy and sell silly things
+excerpt: Buying and selling silly things.
 lang: en
 tags: thoughts
 type: flow
