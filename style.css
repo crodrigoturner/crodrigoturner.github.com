@@ -1116,7 +1116,7 @@ a.news-row:hover {
     }
 }
 
-@media only screen and (max-width: 1905px) {
+@media only screen and (max-width: 1904px) {
     /* 15% sidebar + 35% content = 50%, so each outer margin drops to 25% to stay centred */
     header {
         width: 15%;
