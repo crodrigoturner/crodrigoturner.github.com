@@ -78,8 +78,10 @@ Clear communication and transparency are key to how I work. Here’s what you ca
 </ol>
 </p>
 
+#### Code
 
+{% include github-calendar.html %}
 
 <hr/>
-<p># Resume and references available on request.</p>
+<p>* Resume and references available on request.</p>
 
