@@ -9,13 +9,14 @@
 </div>
 {% assign all_posts = site.posts | sort: 'date' | reverse %}
 {% for post in all_posts %}
-<a class="news-row archive-item" href="{{ post.url }}" data-search="{{ post.title | downcase | escape }} {{ post.tags | join: ' ' | downcase }}">
+<a class="news-row archive-item" href="{{ post.url }}" data-date="{{ post.date | date_to_xmlschema }}" data-search="{{ post.title | downcase | escape }} {{ post.tags | join: ' ' | downcase }}">
 <span class="news-title">{{ post.title }}</span>
 <span class="news-excerpt">{{ post.excerpt | strip_html | strip_newlines | truncatewords: 30 }}</span>
 </a>
 {% endfor %}
 </div>
 </article>
+{% include microblog.html %}
 
  <article>
 <div class="archive-columns">
