@@ -9,14 +9,13 @@
 </div>
 {% assign all_posts = site.posts | sort: 'date' | reverse %}
 {% for post in all_posts %}
-<a class="news-row archive-item" href="{{ post.url }}" data-date="{{ post.date | date_to_xmlschema }}" data-search="{{ post.title | downcase | escape }} {{ post.tags | join: ' ' | downcase }}">
+<a class="news-row archive-item" href="{{ post.url }}" data-search="{{ post.title | downcase | escape }} {{ post.tags | join: ' ' | downcase }}">
 <span class="news-title">{{ post.title }}</span>
 <span class="news-excerpt">{{ post.excerpt | strip_html | strip_newlines | truncatewords: 30 }}</span>
 </a>
 {% endfor %}
 </div>
 </article>
-{% include microblog.html %}
 
  <article>
 <div class="archive-columns">
@@ -56,11 +55,14 @@
 <a href="{{ p.url }}" class="archive-title">{{ p.title }}</a>
 </li>
 {% endfor %}
+<li class="archive-item"><a href="https://crodrigoturner.raindrop.page/tools-70533624" target="_blank">Tools</a></li>
 <li class="archive-item"><a href="https://crodrigoturner.raindrop.page/cool-sites-69850228" target="_blank">Cool sites</a></li>
 <li class="archive-item"><a href="https://crodrigoturner.raindrop.page/the-best-of-the-internet-62384300" target="_blank">The best of the internet</a></li>
 </ul>
 </div>
 
   </article>
+
+  
 
 </section>
