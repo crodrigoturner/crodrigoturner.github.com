@@ -1,15 +1,18 @@
 <script>
-// pulls my micro.blog notes into the posts table and slots them in by date
+// fills the Updates table with my micro.blog posts; the section stays hidden if none load
 (function () {
-  var table = document.getElementById("archive-posts");
-  if (!table) return;
+  var section = document.getElementById("microblog");
+  var table = document.getElementById("microblog-posts");
+  if (!section || !table) return;
 
   fetch("https://micro.blog/posts/crodrigoturner")
     .then(function (res) { return res.json(); })
     .then(function (data) {
-      var rows = Array.prototype.slice.call(table.querySelectorAll(".news-row[data-date]"));
+      var items = (data.items || []).slice().sort(function (a, b) {
+        return Date.parse(b.date_published) - Date.parse(a.date_published);
+      });
 
-      (data.items || []).forEach(function (item) {
+      items.forEach(function (item) {
         var tmp = document.createElement("div");
         tmp.innerHTML = item.content_html || "";
         var text = (tmp.textContent || "").replace(/\s+/g, " ").trim();
@@ -18,29 +21,25 @@
         var words = text.split(" ");
         if (words.length > 30) text = words.slice(0, 30).join(" ") + "...";
 
-        var date = new Date(item.date_published);
-
         var row = document.createElement("a");
         row.className = "news-row archive-item";
         row.href = item.url;
         row.target = "_blank";
-        row.dataset.date = date.toISOString();
         row.dataset.search = text.toLowerCase() + " micro.blog";
 
-        var title = document.createElement("span");
-        title.className = "news-title";
-        title.textContent = "Note · " + date.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+        var date = document.createElement("span");
+        date.className = "news-title";
+        date.textContent = new Date(item.date_published).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
 
         var excerpt = document.createElement("span");
         excerpt.className = "news-excerpt";
         excerpt.textContent = text;
 
-        row.append(title, excerpt);
-        rows.push(row);
+        row.append(date, excerpt);
+        table.appendChild(row);
       });
 
-      rows.sort(function (a, b) { return Date.parse(b.dataset.date) - Date.parse(a.dataset.date); });
-      rows.forEach(function (row) { table.appendChild(row); });
+      if (table.querySelector(".news-row")) section.hidden = false;
     })
     .catch(function () {});
 })();

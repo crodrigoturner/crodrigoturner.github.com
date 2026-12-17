@@ -1240,3 +1240,8 @@ a.news-row:hover {
         grid-column: 1 / -1;
     }
 }
+/* micro.blog updates, below the posts table on home */
+.updates {
+    clear: both;
+    padding-top: 40px;
+}
