@@ -460,7 +460,6 @@ img {
     width: 50%;
     height: auto;
     margin: 10px 50% 20px 0;
-    filter: grayscale(100%);
     float:left;
 }
 
