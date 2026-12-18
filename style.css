@@ -1234,10 +1234,10 @@ a.news-row:hover {
         grid-column: 1 / -1;
     }
 }
-/* HOME — three columns: posts, micro.blog updates, then the fixed sidebar */
+/* HOME — three columns: the fixed sidebar on the left, then micro.blog updates, then posts */
 .home-grid {
     display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 4fr);
+    grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
     gap: 20px;
     align-items: start;
 }
@@ -1247,14 +1247,23 @@ a.news-row:hover {
     grid-column: auto;
 }
 
-/* posts 25% + updates 20% + sidebar 10% = 55%, so 22.5% either side keeps all three centred */
+/* updates come after the posts in the page, but sit first on wide screens */
+.home-grid>article:has(.updates) {
+    order: -1;
+}
+
+/* sidebar 10% + updates 20% + posts 25% = 55%, so 22.5% either side keeps all three centred */
 section.home-grid {
     width: 45%;
-    margin-left: 22.5%;
+    margin-left: 32.5%;
 }
 
 body:has(.home-grid) header {
-    right: 22.5%;
+    left: 22.5%;
+    right: auto;
+    padding: 40px 20px 0 0;
+    border-left: none;
+    border-right: 1px solid var(--color-border);
 }
 
 .updates h4 {
@@ -1274,21 +1283,25 @@ body:has(.home-grid) header {
 }
 
 @media only screen and (max-width: 1904px) {
-    /* posts + updates 60% + sidebar 15% = 75%, so 12.5% either side */
+    /* sidebar 15% + updates and posts 60% = 75%, so 12.5% either side */
     section.home-grid {
         width: 60%;
-        margin-left: 12.5%;
+        margin-left: 27.5%;
     }
 
     body:has(.home-grid) header {
-        right: 12.5%;
+        left: 12.5%;
     }
 }
 
-/* tablets: updates drop under the posts */
+/* tablets: one column, posts first and updates below */
 @media only screen and (max-width: 1100px) {
     .home-grid {
         grid-template-columns: 1fr;
+    }
+
+    .home-grid>article:has(.updates) {
+        order: 0;
     }
 }
 
@@ -1297,5 +1310,10 @@ body:has(.home-grid) header {
     section.home-grid {
         width: 100%;
         margin: 0;
+    }
+
+    body:has(.home-grid) header {
+        padding: 12px 20px;
+        border-right: none;
     }
 }
