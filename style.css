@@ -99,7 +99,7 @@ html {
 
 body {
     color: var(--color-text);
-    font: 400 15px / 1.7 "Berkeley Mono", monospace;
+    font: 400 14px / 1.7 "Berkeley Mono", monospace;
     background-image: radial-gradient(at 90% 0%, var(--bg-glow-white), transparent 55%),
         radial-gradient(at 0% 80%, var(--bg-glow-1), transparent 55%),
         radial-gradient(at 10% 30%, var(--bg-glow-2), transparent 50%),
@@ -143,12 +143,6 @@ header {
     overflow-wrap: anywhere;
 }
 
-
-
-
-
-
-
 /* MAIN CONTENT */
 section {
   
@@ -157,7 +151,6 @@ section {
     margin: 0 0 0 32.5%;
     padding: 0px 0px 100px;
 }
-
 
 mark {
     background: linear-gradient(transparent 55%, var(--color-highlight) 55%);
@@ -1247,6 +1240,11 @@ a.news-row:hover {
     grid-template-columns: minmax(0, 5fr) minmax(0, 4fr);
     gap: 20px;
     align-items: start;
+}
+
+/* the base article rule spans every column; here posts and updates take one column each */
+.home-grid>article {
+    grid-column: auto;
 }
 
 /* posts 25% + updates 20% + sidebar 10% = 55%, so 22.5% either side keeps all three centred */
