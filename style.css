@@ -1261,6 +1261,18 @@ body:has(.home-grid) header {
     margin-top: 0;
 }
 
+/* one column: the update, then its date below in the meta style */
+.updates .news-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+    line-height: 1.4;
+}
+
+.updates .meta {
+    display: block;
+    margin: 0;
+}
+
 @media only screen and (max-width: 1904px) {
     /* posts + updates 60% + sidebar 15% = 75%, so 12.5% either side */
     section.home-grid {

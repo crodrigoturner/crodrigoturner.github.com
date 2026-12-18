@@ -27,15 +27,15 @@
         row.target = "_blank";
         row.dataset.search = text.toLowerCase() + " micro.blog";
 
-        var date = document.createElement("span");
-        date.className = "news-title";
-        date.textContent = new Date(item.date_published).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
-
         var excerpt = document.createElement("span");
         excerpt.className = "news-excerpt";
         excerpt.textContent = text;
 
-        row.append(date, excerpt);
+        var date = document.createElement("span");
+        date.className = "meta";
+        date.textContent = new Date(item.date_published).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+
+        row.append(excerpt, date);
         table.appendChild(row);
       });
 
