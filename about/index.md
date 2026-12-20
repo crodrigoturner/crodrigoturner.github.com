@@ -15,3 +15,13 @@ nav_icon: about
 <li>What I changed my mind about recently: that the right way to look at life is as a realist. Not optimist, not pessimist. Just see things as they are, then decide what to do.</li>
 </ul>
 
+<h3>More about me</h3>
+
+<ul class="bulleted">
+{%- assign about_pages = site.pages | where_exp: "p", "p.url contains '/about/'" | sort: "title" -%}
+{%- for p in about_pages -%}
+{%- unless p.url == page.url %}
+<li><a href="{{ p.url }}">{{ p.title }}</a></li>
+{%- endunless -%}
+{%- endfor %}
+</ul>
