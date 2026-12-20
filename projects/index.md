@@ -7,11 +7,16 @@ nav_icon: projects
 ---
 
 
-<ul class="archive" id="archive-projects">
-{% assign all_projects = site.projects | sort: 'title' %}
+<div class="news-table" id="archive-projects">
+<div class="news-head" aria-hidden="true">
+<span>Title</span>
+<span>Description</span>
+</div>
+{% assign all_projects = site.projects | sort: "title" %}
 {% for p in all_projects %}
-<li class="archive-item" data-search="{{ p.title | downcase | escape }}">
-<a href="{{ p.url }}" class="archive-title">{{ p.title }}</a>
-</li>
+<a class="news-row archive-item" href="{{ p.url }}" data-search="{{ p.title | downcase | escape }}">
+<span class="news-title">{{ p.title }}</span>
+<span class="news-description">{{ p.excerpt | strip_html | strip_newlines | truncatewords: 30 }}</span>
+</a>
 {% endfor %}
-</ul>
+</div>

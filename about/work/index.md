@@ -17,10 +17,7 @@ id: work
 <li><a href="https://github.com/crodrigoturner" target="_blank">Github</a></li>
 </ul>
 
-
-
-<hr/>
-<h3>Professional Timeline</h3>
+### Professional Timeline
 <ul>
 <li><p><b>2015-Now › Técnica y Avance</b >:    Aftersales. Operations. Backoffice.</p></li>
 <li><p><b>2014-2015 › Repsol</b >:  International lubricant sales department. Backoffice.</p></li>
@@ -29,8 +26,9 @@ id: work
 <li><p><b>2011-2011 › JMJ</b >:   Lodging manager during the Pope's visit in 2011.</p>
 </li>
 </ul>
-<hr/>
-<h3>Work values</h3>
+
+### Work values
+
 <ol>
 <li><b>Win/win/win</b >:  I always aim to find a win for the customer, a win for the company, and a win for myself.   </li>
 <li><b>Solutions </b >:   I find solutions, I fix problems.   </li>
@@ -38,8 +36,7 @@ id: work
 <li><b>Nothing is “not my job”</b >:   If I see a pressing problem, I gather context and fix it.   </li>
 </ol>
 
-<hr/>
-<h3>Skills & capabilities</h3>
+### Skills & capabilities
 
 <ul class="cloud">
 <li>Understanding of data</li>
@@ -71,10 +68,7 @@ id: work
 <li>Web standards</li>
 </ul>
 
-
-
-<hr/>
-<h3>How I work</h3>
+### How I work
 <p>
 Clear communication and transparency are key to how I work. Here’s what you can expect:
 <ol>
@@ -86,7 +80,7 @@ Clear communication and transparency are key to how I work. Here’s what you ca
 </ol>
 </p>
 
-#### Code
+### Code
 
 {% include github-calendar.html %}
 
