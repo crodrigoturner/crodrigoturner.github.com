@@ -3,6 +3,7 @@ layout: page
 title: About
 lang: en
 nav_order: 1 
+nav_icon: person
 ---
 
 <ul class="bulleted">
