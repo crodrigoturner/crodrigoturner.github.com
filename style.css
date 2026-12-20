@@ -23,7 +23,7 @@
     --color-link: #00356b;
     --color-link-hover: #862b0a;
     --color-muted: #4a6478;
-    --color-border: #d5e0ea;
+    --color-border: #d5e0ea5e;
 
     --bg-base: #eef4fa;
     --bg-glow-white: #ffffff;
@@ -99,14 +99,14 @@ html {
 
 body {
     color: var(--color-text);
-    font: 400 13px / 1.7 "Berkeley Mono", monospace;
+    font: 400 13px / 1.7 "Bricolage Grotesque", sans-serif;
     margin: 0 auto;
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
 }
 
 
-/* HEADER — full-width row on top of every page: site name fixed on the left, nav lined up with the content column */
+/* HEADER — full-width row on top of every page: site name fixed on the left, nav centred */
 header {
     display: flex;
     align-items: center;
@@ -131,18 +131,17 @@ header nav {
 header nav ul {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     gap: 10px 20px;
-    /* cancels the link padding, so the first link lines up with the content */
-    width: auto;
-    margin: 0 -8px;
+    margin: 0;
 }
 
 header nav a {
     display: block;
     padding: 6px 8px;
     border-radius: 5px;
+    text-align: center;
     text-decoration: none;
-  
 }
 
 header nav a:hover,
@@ -157,7 +156,7 @@ header nav a::before {
     display: block;
     width: 14px;
     height: 14px;
-    margin-bottom: 6px;
+    margin: 0 auto 6px;
     background: var(--color-accent);
 }
 
@@ -1151,7 +1150,6 @@ a.news-row:hover {
     /* no room beside the content, so the site name joins the header above the nav */
     header {
         flex-direction: column;
-        align-items: flex-start;
         gap: 10px;
         padding: 20px max(20px, (100% - 960px) / 2);
     }

@@ -2,7 +2,7 @@
 {% include header.html %}
 <section>
     <article class="full-width">
-           <a href="/" class="back-link"><span class="arrow">←</span> Back to home</a>
+
     <h2>{{page.title}}</h2>
 {% comment %} table of posts after anthropic.com/news: title, description, category, date; the whole row is the link {% endcomment %}
 <div class="news-table" id="archive-posts">
@@ -17,8 +17,8 @@
 <a class="news-row archive-item" href="{{ post.url }}" data-search="{{ post.title | downcase | escape }} {{ post.tags | join: ' ' | downcase }}">
 <span class="news-title">{{ post.title }}</span>
 <span class="news-description">{{ post.excerpt | strip_html | strip_newlines | truncatewords: 30 }}</span>
-<span class="news-category">{{ post.tags | first | default: 'Note' | capitalize }}</span>
-<time class="news-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %-d, %Y' }}</time>
+
+
 </a>
 {% endfor %}
 </div>
