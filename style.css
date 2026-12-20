@@ -143,30 +143,12 @@ header nav a:focus-visible {
     color:var(--color-text);
 }
 
-/* a small shape above each link: circle, square, triangle, diamond, half circle, then round again */
-header nav a::before {
-    content: "";
+/* icon above each link; a page picks its own with nav_icon in its front matter */
+header nav img {
     display: block;
-    width: 14px;
-    height: 14px;
-    margin: 0 auto 6px;
-    background: var(--color-accent);
-}
-
-header nav li:nth-child(5n + 1) a::before {
-    border-radius: 50%;
-}
-
-header nav li:nth-child(5n + 3) a::before {
-    clip-path: polygon(50% 0, 100% 100%, 0 100%);
-}
-
-header nav li:nth-child(5n + 4) a::before {
-    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
-}
-
-header nav li:nth-child(5n) a::before {
-    clip-path: circle(50% at 50% 100%);
+    width: 40px;
+    height: 40px;
+    margin: 0 auto 4px;
 }
 
 /* MAIN CONTENT — one centred column, 960px at most, on every page */
