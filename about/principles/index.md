@@ -1,5 +1,5 @@
 ---
-layout: post
+layout: page
 title: Principles
 excerpt: A set of rules that guide my decisions.
 tags: personal

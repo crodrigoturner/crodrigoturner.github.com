@@ -4,6 +4,14 @@ title: Work
 lang: en
 id: work
 ---
+
+#### Table of contents
+- TOC
+{:toc}
+
+<hr/>
+<h3>Connect</h3>
+
 <ul>
 <li><a href="https://www.linkedin.com/in/crodrigoturner/" target="_blank">Linkedin</a></li>
 <li><a href="https://github.com/crodrigoturner" target="_blank">Github</a></li>
