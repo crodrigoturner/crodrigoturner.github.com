@@ -91,7 +91,7 @@ html {
 
 body {
     color: var(--color-text);
-    font: 400 14.5px / 1.7 "Bricolage Grotesque", sans-serif;
+    font: 400 15px / 1.7 "Bricolage Grotesque", sans-serif;
     margin: 0 auto;
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
@@ -124,7 +124,7 @@ header nav ul {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 10px 20px;
+    gap: 10px 40px;
     margin: 0;
 }
 
