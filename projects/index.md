@@ -3,7 +3,7 @@ layout: page
 title: Projects
 lang: en
 nav_order: 3 
-nav_icon: network
+nav_icon: projects
 ---
 
 

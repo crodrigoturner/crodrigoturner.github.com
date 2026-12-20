@@ -2,10 +2,10 @@
 <h1><a href="/">Carlos Rodrigo</a></h1>
 <nav>
 <ul>
-<li><a href="/"{% if page.url == "/" %} class="active"{% endif %}><img src="/images/architecture.svg" alt="" width="40" height="40">Home</a></li>
+<li><a href="/"{% if page.url == "/" %} class="active"{% endif %}><img src="/images/home.png" alt="" width="40" height="40">Home</a></li>
 {% assign nav_pages = site.pages | where_exp: "p", "p.nav_order" | sort: "nav_order" %}
 {% for p in nav_pages %}
-<li><a href="{{ p.url }}"{% if page.url == p.url %} class="active"{% endif %}>{% if p.nav_icon %}<img src="/images/{{ p.nav_icon }}.svg" alt="" width="40" height="40">{% endif %}{{ p.title }}</a></li>
+<li><a href="{{ p.url }}"{% if page.url == p.url %} class="active"{% endif %}>{% if p.nav_icon %}<img src="/images/{{ p.nav_icon }}.png" alt="" width="40" height="40">{% endif %}{{ p.title }}</a></li>
 {% endfor %}
 {% for item in site.data.navigation %}
 <li><a href="{{ item.link }}">{{ item.name }}</a></li>
