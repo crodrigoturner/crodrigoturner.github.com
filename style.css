@@ -106,51 +106,90 @@ body {
 }
 
 
-/* HEADER */
+/* HEADER — full-width row on top of every page: site name fixed on the left, nav lined up with the content column */
 header {
-    /* fixed sidebar: pinned to the left edge, stays put while the page scrolls */
+    display: flex;
+    align-items: center;
+    width: 100%;
+    /* same sides as the content column; never below 240px, to leave room for the fixed site name */
+    padding: 40px max(240px, (100% - 960px) / 2);
+    border-bottom: 1px solid var(--color-border);
+}
+
+header h1 {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 10%;
-    padding: 10px 0;
-    margin: 0;
-    
-    height: 100vh;
-    box-sizing: border-box;
-    overflow-y: auto;
-    /* a long email address wraps instead of adding a sideways scrollbar */
-    overflow-wrap: anywhere;
+    top: 40px;
+    left: 40px;
+    width: auto;
+    z-index: 1;
 }
 
-/* wrappers only matter on the home page, where the header is a row; elsewhere they disappear */
-.header-item {
-    display: contents;
+header nav {
+    width: 100%;
 }
 
-/* sidebar nav links; the negative margin keeps the text aligned with the rest of the sidebar */
-header .archive a {
-    display: block;
+header nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    /* cancels the link padding, so the first link lines up with the content */
+    width: auto;
     margin: 0 -8px;
-    padding: 2px 8px;
+}
+
+header nav a {
+    display: block;
+    padding: 6px 8px;
     border-radius: 5px;
     text-decoration: none;
     text-transform: uppercase;
 }
 
-header .archive a:hover,
-header .archive a:focus-visible {
+header nav a:hover,
+header nav a:focus-visible {
     background: var(--shadow-soft);
     opacity: 1;
 }
 
-/* MAIN CONTENT */
+/* a small shape above each link: circle, square, triangle, diamond, half circle, then round again */
+header nav a::before {
+    content: "";
+    display: block;
+    width: 14px;
+    height: 14px;
+    margin-bottom: 6px;
+    background: var(--color-accent);
+}
+
+header nav li:nth-child(5n + 1) a::before {
+    border-radius: 50%;
+}
+
+header nav li:nth-child(5n + 3) a::before {
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+header nav li:nth-child(5n + 4) a::before {
+    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+
+header nav li:nth-child(5n) a::before {
+    clip-path: circle(50% at 50% 100%);
+}
+
+/* MAIN CONTENT — one centred column, 960px at most, on every page */
 section {
-  
-    /* content starts right after the 10% sidebar */
-    width: 25%;
-    margin: 0 0 0 10%;
-    padding: 0px 0px 100px;
+    width: 100%;
+    margin: 0;
+    /* 1000px: the articles inside add 20px of their own on each side;
+       the sides never drop below 220px, so content cannot scroll under the fixed site name */
+    padding: 0 max(220px, (100% - 1000px) / 2) 100px;
+}
+
+/* lists and intro blocks that sit outside an article line up with the ones inside */
+section>.archive,
+.header-item {
+    padding: 20px 20px 0;
 }
 
 mark {
@@ -871,6 +910,11 @@ display: grid;
     line-height: 1;
 }
 
+/* start below the floated page title, not beside it */
+.archive-columns {
+    clear: both;
+}
+
 .archive-columns .archive-item {
     float: left;
     width: 100%;
@@ -1103,19 +1147,23 @@ a.news-row:hover {
     }
 }
 
-@media only screen and (max-width: 1904px) {
-    /* wider sidebar on smaller screens; content starts right after it */
+@media only screen and (max-width: 1100px) {
+    /* no room beside the content, so the site name joins the header above the nav */
     header {
-        width: 15%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 20px max(20px, (100% - 960px) / 2);
+    }
+
+    header h1 {
+        position: static;
     }
 
     section {
-        width: 40%;
-        margin: 0 0 0 15%;
+        padding: 0 max(0px, (100% - 1000px) / 2) 60px;
     }
-}
 
-@media only screen and (max-width: 1100px) {
     .archive-columns {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -1178,32 +1226,13 @@ a.news-row:hover {
         font-size: 1rem;
     }
 
-    header {
-        display: flex;
-        flex-direction: row;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        position: static;
-        width: 100%;
-        height: auto;
-        margin: 0;
-        padding: 12px 20px;
-        border-right: none;
-
-        overflow-y: visible;
-    }
-
-    nav {
-        width: 100%;
-        order: 3;
-    }
-
     section {
-        width: 100%;
-        height: auto;
-        margin: 0;
         padding: 24px 20px 60px;
-        overflow-y: visible;
+    }
+
+    section>.archive,
+    .header-item {
+        padding: 20px 0 0;
     }
 
     article {
@@ -1215,53 +1244,17 @@ a.news-row:hover {
         grid-column: 1 / -1;
     }
 }
-/* HOME — full-width header row on top, then one full-width column: updates, then posts */
-/* content is 960px at most, centred; the sides never drop below 240px, so it cannot scroll under the fixed site name */
-body:has(.home-grid) header {
-    position: static;
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 40px;
-    align-items: center;
-    width: 100%;
-    height: auto;
-    padding: 40px max(240px, (100% - 960px) / 2);
-    border-right: none;
-    border-bottom: 1px solid var(--color-border);
-    overflow: visible;
-    text-align: center;
+/* HOME */
+.home-grid {
+    display: flex;
+    flex-direction: column;
 }
 
-body:has(.home-grid) header h1 {
-    position: fixed;
-    top: 40px;
-    left: 40px;
-    width: auto;
-    z-index: 1;
-}
-
-body:has(.home-grid) .header-item {
-    display: block;
-}
-
-body:has(.home-grid) .profile {
+.home-grid .profile {
     float: none;
     clear: both;
     width: 100px;
-    margin: 0 auto;
-}
-
-body:has(.home-grid) .social {
-    margin: 0 5px;
-}
-
-section.home-grid {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
     margin: 0;
-    /* 1000px: the articles inside add 20px of their own on each side */
-    padding: 0 max(220px, (100% - 1000px) / 2) 100px;
 }
 
 /* updates come after the posts in the page, but show first */
@@ -1290,27 +1283,4 @@ section.home-grid {
     display: block;
     margin: 0;
     font-size: 1em !important;
-}
-
-/* tablets: no room beside the content, so the site name joins the header */
-@media only screen and (max-width: 1100px) {
-    body:has(.home-grid) header {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        padding: 20px max(20px, (100% - 960px) / 2);
-    }
-
-    body:has(.home-grid) header h1 {
-        position: static;
-        grid-column: 1 / -1;
-    }
-
-    section.home-grid {
-        padding: 0 max(0px, (100% - 1000px) / 2) 60px;
-    }
-}
-
-@media only screen and (max-width: 640px) {
-    section.home-grid {
-        padding: 0 20px 60px;
-    }
 }
