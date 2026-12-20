@@ -5,6 +5,14 @@
   var table = document.getElementById("microblog-posts");
   if (!section || !table) return;
 
+  function pad(n) { return String(n).padStart(2, "0"); }
+
+  // 2026/12/20 07:55, in the visitor's time zone
+  function formatDate(d) {
+    return d.getFullYear() + "/" + pad(d.getMonth() + 1) + "/" + pad(d.getDate()) +
+      " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
+  }
+
   fetch("https://micro.blog/posts/crodrigoturner")
     .then(function (res) { return res.json(); })
     .then(function (data) {
@@ -33,9 +41,9 @@
 
         var date = document.createElement("span");
         date.className = "meta";
-        date.textContent = new Date(item.date_published).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+        date.textContent = formatDate(new Date(item.date_published));
 
-        row.append(excerpt, date);
+        row.append(date, excerpt);
         table.appendChild(row);
       });
 
