@@ -1240,16 +1240,23 @@ section.home-grid {
     margin-top: 0;
 }
 
-/* one column: the date in the meta style, then the update below */
+/* each update is a card: the date in the meta style, then the update below */
 .updates .news-row {
     grid-template-columns: minmax(0, 1fr);
     gap: 4px;
+    margin-bottom: 10px;
+    padding: 10px;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    font-size: .8em;
     line-height: 1.4;
 }
 
+/* the card already shrinks its text, so the date does not shrink a second time */
 .updates .meta {
     display: block;
     margin: 0;
+    font-size: 1em !important;
 }
 
 @media only screen and (max-width: 1904px) {
