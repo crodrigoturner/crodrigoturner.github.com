@@ -113,7 +113,7 @@ header {
     top: 0;
     left: 0;
     width: 10%;
-    padding: 40px 20px 0;
+    padding: 40px 30px;
     margin: 0;
     border-right: 1px solid var(--color-border);
     height: 100vh;
@@ -121,6 +121,22 @@ header {
     overflow-y: auto;
     /* a long email address wraps instead of adding a sideways scrollbar */
     overflow-wrap: anywhere;
+}
+
+/* sidebar nav links; the negative margin keeps the text aligned with the rest of the sidebar */
+header .archive a {
+    display: block;
+    margin: 0 -8px;
+    padding: 2px 8px;
+    border-radius: 5px;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+header .archive a:hover,
+header .archive a:focus-visible {
+    background: var(--shadow-soft);
+    opacity: 1;
 }
 
 /* MAIN CONTENT */
@@ -152,17 +168,7 @@ article {
     grid-column: 1 / -1;
 }
 
-footer {
-    width: 100%;
-    margin-top: auto;
-}
 
-footer p {
-    text-align: left;
-    padding: 40px calc(50% - min(var(--site-width), 100%) / 2) 34px;
-    font: 400 0.85em/2 "Berkeley Mono", sans-serif;
-    color: var(--color-muted);
-}
 
 .posts li {
     width: 100%;
@@ -1248,7 +1254,7 @@ section.home-grid {
     padding: 10px;
     border: 1px solid var(--color-border);
     border-radius: 10px;
-    font-size: .8em;
+    font-size: .9em;
     line-height: 1.4;
 }
 
