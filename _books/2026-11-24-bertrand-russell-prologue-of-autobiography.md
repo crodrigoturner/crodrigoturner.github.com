@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Bertrand Russell, Prologue of Autobiography"
+list_title: "Autobiography"
 author: "Bertrand Russell"
 main_idea: "A life driven by love, the search for knowledge and pity for human suffering."
 category: books

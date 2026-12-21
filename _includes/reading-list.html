@@ -1,16 +1,47 @@
 {% comment %}
-  Books table. Author and main idea come from `author:` and `main_idea:` in each book's front matter.
+  Books tables. The list is _data/books.json, a copy of the finished and reading rows of the Supabase books table.
+  A book with a page in _books (same title, or `list_title:` in its front matter) links to it and shows its `main_idea:`.
+  Pages in _books that are missing from the copy are listed too.
 {% endcomment %}
+{% assign rows = site.data.books %}
+{% for b in site.books %}
+{% assign key = b.list_title | default: b.title | downcase %}
+{% assign listed = false %}
+{% for r in site.data.books %}
+{% assign row_key = r.title | downcase %}
+{% if row_key == key %}{% assign listed = true %}{% break %}{% endif %}
+{% endfor %}
+{% unless listed %}{% assign rows = rows | push: b %}{% endunless %}
+{% endfor %}
+{% assign rows = rows | sort_natural: "title" %}
+{% assign statuses = "reading,finished" | split: "," %}
+{% for status in statuses %}
+<h3>{% if status == "reading" %}Currently reading{% else %}Finished{% endif %}</h3>
 <div class="news-table reading-table">
 <div class="news-head">
 <span>Title</span>
 <span>Main idea</span>
 </div>
-{% assign all_books = site.books | sort_natural: 'title' %}
-{% for book in all_books %}
+{% for r in rows %}
+{% if r.status == status %}
+{% assign row_key = r.title | downcase %}
+{% assign book = nil %}
+{% for b in site.books %}
+{% assign key = b.list_title | default: b.title | downcase %}
+{% if key == row_key %}{% assign book = b %}{% break %}{% endif %}
+{% endfor %}
+{% if book %}
 <a class="news-row" href="{{ book.url }}">
-<span class="news-title">{{ book.title }}<span class="reading-author">{{ book.author }}</span></span>
+<span class="news-title">{{ r.title | escape }}<span class="reading-author">{{ r.author | escape }}</span></span>
 <span class="reading-idea">{{ book.main_idea }}</span>
 </a>
+{% else %}
+<div class="news-row">
+<span class="news-title">{{ r.title | escape }}<span class="reading-author">{{ r.author | escape }}</span></span>
+<span class="reading-idea"></span>
+</div>
+{% endif %}
+{% endif %}
 {% endfor %}
 </div>
+{% endfor %}
