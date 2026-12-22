@@ -116,6 +116,16 @@ header h1 {
     z-index: 1;
 }
 
+/* site name hidden from view; screen readers still announce it */
+header h1 {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
 header nav {
     width: 100%;
 }
@@ -1269,6 +1279,43 @@ a.news-row:hover {
     clear: both;
     width: 100px;
     margin: 0;
+}
+
+/* HERO — the intro on the home page: photo, greeting and social links, centred on a soft panel */
+.hero {
+    margin: 30px 20px 10px;
+    padding: 40px 20px 36px;
+    text-align: center;
+    border-radius: 16px;
+    background:
+        radial-gradient(circle at 20% 0%, var(--bg-glow-white) 0%, transparent 55%),
+        linear-gradient(160deg, var(--bg-glow-3) 0%, var(--bg-base) 100%);
+    border: 1px solid var(--color-border);
+}
+
+.hero .header-item {
+    padding: 0;
+}
+
+.hero .header-item+.header-item {
+    margin-top: 16px;
+}
+
+.hero p {
+    margin: 0 0 6px;
+}
+
+.home-grid .hero .profile {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    margin: 0 auto;
+    border-radius: 50%;
+    box-shadow: 0 4px 14px var(--shadow-card);
+}
+
+.hero .social {
+    margin: 0 6px;
 }
 
 /* updates come after the posts in the page, but show first */
