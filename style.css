@@ -152,13 +152,13 @@ header nav img {
     margin: 0 auto 4px;
 }
 
-/* MAIN CONTENT — one centred column, 960px at most, on every page */
+/* MAIN CONTENT — one centred column, 760px at most, on every page */
 section {
     width: 100%;
     margin: 0;
-    /* 1000px: the articles inside add 20px of their own on each side;
+    /* 800px: the articles inside add 20px of their own on each side;
        the sides never drop below 220px, so content cannot scroll under the fixed site name */
-    padding: 0 max(220px, (100% - 1000px) / 2) 100px;
+    padding: 0 max(220px, (100% - 800px) / 2) 100px;
 }
 
 /* lists and intro blocks that sit outside an article line up with the ones inside */
@@ -1175,7 +1175,7 @@ a.news-row:hover {
     }
 
     section {
-        padding: 0 max(0px, (100% - 1000px) / 2) 60px;
+        padding: 0 max(0px, (100% - 800px) / 2) 60px;
     }
 
     .archive-columns {
