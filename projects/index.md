@@ -1,6 +1,7 @@
 ---
 layout: page
 title: Projects
+excerpt: "Things I have made."
 lang: en
 nav_order: 3 
 nav_icon: projects

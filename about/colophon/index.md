@@ -1,6 +1,7 @@
 ---
 layout: page
 title: Colophon
+excerpt: "How this site is built."
 lang: en
 ---
 

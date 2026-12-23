@@ -1,6 +1,7 @@
 ---
 layout: page
 title: Resources
+excerpt: "Collections of useful links."
 lang: en
 ---
 

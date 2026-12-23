@@ -1,6 +1,7 @@
 ---
 layout: page
 title: Blogroll
+excerpt: "Blogs I like to read."
 lang: en
 ---
 

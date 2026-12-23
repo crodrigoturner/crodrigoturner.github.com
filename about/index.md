@@ -1,6 +1,7 @@
 ---
 layout: page
 title: About
+excerpt: "A few facts about me."
 lang: en
 nav_order: 1 
 nav_icon: about

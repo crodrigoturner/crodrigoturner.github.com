@@ -1,6 +1,7 @@
 ---
 layout: page
 title: Work
+excerpt: "My professional timeline and work values."
 lang: en
 id: work
 ---
