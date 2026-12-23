@@ -1,0 +1,37 @@
+{% comment %}
+  Breadcrumbs on every page but the home page (the blog): Home, then each parent page, then this page.
+  Collection items sit under the page that lists them; posts sit straight under Home.
+{% endcomment %}
+{% unless page.url == "/" %}
+{% assign trail = "" %}
+{% assign drop_last = true %}
+{% if page.collection and page.collection != "posts" %}
+{% case page.collection %}
+{% when "books" %}{% assign trail = "/about/reading/" %}
+{% when "resources" %}{% assign trail = "/about/resources/" %}
+{% else %}{% assign trail = "/" | append: page.collection | append: "/" %}
+{% endcase %}
+{% assign drop_last = false %}
+{% elsif page.collection == nil %}
+{% assign trail = page.url %}
+{% endif %}
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+<ol>
+<li><a href="/">Home</a></li>
+{% assign segments = trail | split: "/" %}
+{% assign path = "/" %}
+{% for seg in segments %}
+{% if seg == "" %}{% continue %}{% endif %}
+{% if drop_last and forloop.last %}{% break %}{% endif %}
+{% assign path = path | append: seg | append: "/" %}
+{% assign parent = site.pages | where: "url", path | first %}
+{% if parent %}
+<li><a href="{{ parent.url }}">{{ parent.title }}</a></li>
+{% else %}
+<li>{{ seg | replace: "-", " " | capitalize }}</li>
+{% endif %}
+{% endfor %}
+<li aria-current="page">{{ page.title }}</li>
+</ol>
+</nav>
+{% endunless %}

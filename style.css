@@ -171,6 +171,47 @@ section {
     padding: 0 max(220px, (100% - 800px) / 2) 100px;
 }
 
+/* BREADCRUMBS — above the content, lined up with the article text */
+.breadcrumbs {
+    padding: 20px calc(max(220px, (100% - 800px) / 2) + 20px) 0;
+    font-size: .8em;
+    color: var(--color-muted);
+}
+
+.breadcrumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+/* not a numbered list: no numbers or indent, a chevron between items */
+.breadcrumbs ol>li {
+    padding: 0;
+}
+
+.breadcrumbs ol>li::before {
+    content: none;
+}
+
+.breadcrumbs ol>li+li::before {
+    content: "\203A";
+    position: static;
+    margin-right: 6px;
+}
+
+.breadcrumbs a {
+    color: var(--color-muted);
+    text-decoration: none;
+}
+
+.breadcrumbs a:hover {
+    color: var(--color-link-hover);
+}
+
+.breadcrumbs a::after {
+    content: none !important;
+}
+
 /* lists and intro blocks that sit outside an article line up with the ones inside */
 section>.archive,
 .header-item {
@@ -1188,6 +1229,10 @@ a.news-row:hover {
         padding: 0 max(0px, (100% - 800px) / 2) 60px;
     }
 
+    .breadcrumbs {
+        padding: 20px calc(max(0px, (100% - 800px) / 2) + 20px) 0;
+    }
+
     .archive-columns {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -1252,6 +1297,10 @@ a.news-row:hover {
 
     section {
         padding: 24px 20px 60px;
+    }
+
+    .breadcrumbs {
+        padding: 20px 20px 0;
     }
 
     section>.archive,
@@ -1390,21 +1439,56 @@ a.news-row:hover {
     font-size: .95em;
 }
 
-/* email button under the intro */
+/* email button under the intro
+   From Uiverse.io by d4niz - https://uiverse.io/d4niz/good-octopus-19
+   MIT License, Copyright (c) d4niz (d4niz) */
 .contact-button,
 .contact-button:visited {
-    display: inline-block;
-    padding: 8px 20px;
-    border-radius: 999px;
-    background: var(--color-link);
-    color: #fff;
-    text-decoration: none;
+    background: #7079f0;
+    color: white;
+    font-family: inherit;
+    padding: 0.45em;
+    padding-left: 1em;
+    font-size: 17px;
     font-weight: 500;
+    border-radius: 0.9em;
+    border: none;
+    cursor: pointer;
+    letter-spacing: 0.05em;
+    /* inline-flex: a link, unlike a button, would otherwise stretch to the full width */
+    display: inline-flex;
+    align-items: center;
+    box-shadow: inset 0 0 1.6em -0.6em #714da6;
+    overflow: hidden;
+    position: relative;
+    height: 2.8em;
+    padding-right: 3em;
+    text-decoration: none;
+}
+
+.contact-button-icon {
+    margin-left: 1em;
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 2.2em;
+    width: 2.2em;
+    border-radius: 0.7em;
+    box-shadow: 0.1em 0.1em 0.6em 0.2em #7a8cf3;
+    right: 0.3em;
+    transition: all 0.3s;
 }
 
 .contact-button:hover {
-    background: var(--color-link-hover);
-    color: #fff;
+    color: white;
+    transform: translate(-0.05em, -0.05em);
+    box-shadow: 0.15em 0.15em #5566c2;
+}
+
+.contact-button:active {
+    transform: translate(0.05em, 0.05em);
+    box-shadow: 0.05em 0.05em #5566c2;
 }
 
 .contact-button::after {

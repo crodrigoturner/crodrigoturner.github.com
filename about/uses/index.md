@@ -10,6 +10,7 @@ type: flow
 Updated as of May 2026.
 
 #### Table of contents
+{:.no_toc}
 - TOC
 {:toc}
 
