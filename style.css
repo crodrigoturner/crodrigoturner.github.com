@@ -1066,6 +1066,163 @@ a.news-row:hover {
     content: none;
 }
 
+/* BOOKS TABLE — reading page, same table as the C-OS Books page: star, title, author, progress */
+.bk {
+    clear: both;
+    margin-top: 30px;
+}
+
+.bk-count {
+    font-size: .8em;
+    color: var(--color-muted);
+}
+
+.bk-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin: 0 0 16px;
+}
+
+.bk-toolbar input,
+.bk-toolbar select,
+.bk-star-filter {
+    padding: 6px 10px;
+    border: 1px solid var(--news-line);
+    border-radius: 6px;
+    background: none;
+    color: var(--color-text);
+    font: inherit;
+    font-size: .9em;
+}
+
+.bk-toolbar input {
+    flex: 1;
+    min-width: 140px;
+}
+
+.bk-toolbar select,
+.bk-star-filter {
+    cursor: pointer;
+}
+
+.bk-star-filter[aria-pressed="true"] {
+    color: #b7791f;
+    border-color: #b7791f;
+    background: #fdf3dc;
+}
+
+.bk-wrap {
+    overflow-x: auto;
+}
+
+.bk-table {
+    width: 100%;
+    border-collapse: collapse;
+    line-height: 1.3;
+}
+
+.bk-table th {
+    padding: 0 12px 8px 0;
+    text-align: left;
+    font: 400 0.7em/1.7 "Bricolage Grotesque", sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid var(--news-line);
+}
+
+.bk-table td {
+    padding: 9px 12px 9px 0;
+    border-bottom: 1px solid var(--color-border);
+    vertical-align: middle;
+}
+
+.bk-sort {
+    all: unset;
+    cursor: pointer;
+}
+
+.bk-sort:hover,
+.bk-table th[aria-sort="ascending"] .bk-sort,
+.bk-table th[aria-sort="descending"] .bk-sort {
+    color: var(--color-link);
+}
+
+.bk-sort:focus-visible {
+    outline: 1px solid var(--color-link);
+    outline-offset: 2px;
+}
+
+.bk-table .bk-star-col {
+    width: 28px;
+    padding-right: 6px;
+    text-align: center;
+}
+
+.bk-star {
+    color: var(--color-muted);
+    opacity: .5;
+}
+
+.bk-star.on {
+    color: #b7791f;
+    opacity: 1;
+}
+
+.bk-title {
+    min-width: 160px;
+}
+
+.bk-title a {
+    text-decoration: none;
+}
+
+.bk-author {
+    color: var(--color-muted);
+}
+
+.bk-progress {
+    min-width: 110px;
+    white-space: nowrap;
+}
+
+.bk-bar {
+    display: inline-block;
+    vertical-align: middle;
+    width: 64px;
+    height: 4px;
+    margin-right: 6px;
+    border-radius: 2px;
+    background: var(--steps-0);
+    overflow: hidden;
+}
+
+.bk-fill {
+    display: block;
+    height: 100%;
+    background: var(--color-link);
+}
+
+.bk-fill.done {
+    background: #2f8f6b;
+}
+
+.bk-pct {
+    font-size: .75em;
+    color: var(--color-muted);
+    vertical-align: middle;
+}
+
+.bk-row[hidden],
+.bk-empty[hidden] {
+    display: none;
+}
+
+.bk-table .empty {
+    color: var(--color-muted);
+}
+
 /* TOOL INDEX — /resources/, rows reuse the reading list table */
 .tool-controls,
 .tool-shelf,

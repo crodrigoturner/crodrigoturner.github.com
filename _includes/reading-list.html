@@ -1,47 +1,112 @@
 {% comment %}
-  Books tables. The list is _data/books.json, a copy of the finished and reading rows of the Supabase books table.
-  A book with a page in _books (same title, or `list_title:` in its front matter) links to it and shows its `main_idea:`.
-  Pages in _books that are missing from the copy are listed too.
+  Books table, the same as the Books page of C-OS (crrt.online/books), read-only.
+  The rows are _data/books.json, a copy of the Supabase table public.books (title, author, status, progress, starred),
+  in its default order: reading, to read, finished, then most recently edited first.
+  A book with a page in _books (same title, or `list_title:` in its front matter) links to it.
+  The script below adds search, the status and star filters, and sorting by column.
 {% endcomment %}
-{% assign rows = site.data.books %}
-{% for b in site.books %}
-{% assign key = b.list_title | default: b.title | downcase %}
-{% assign listed = false %}
-{% for r in site.data.books %}
-{% assign row_key = r.title | downcase %}
-{% if row_key == key %}{% assign listed = true %}{% break %}{% endif %}
-{% endfor %}
-{% unless listed %}{% assign rows = rows | push: b %}{% endunless %}
-{% endfor %}
-{% assign rows = rows | sort_natural: "title" %}
-{% assign statuses = "reading,finished" | split: "," %}
-{% for status in statuses %}
-<h3>{% if status == "reading" %}Currently reading{% else %}Finished{% endif %}</h3>
-<div class="news-table reading-table">
-<div class="news-head">
-<span>Title</span>
-<span>Main idea</span>
+{% assign n_reading = site.data.books | where: "status", "reading" | size %}
+{% assign n_toread = site.data.books | where: "status", "to read" | size %}
+{% assign n_finished = site.data.books | where: "status", "finished" | size %}
+<div class="bk" id="bk">
+<p class="bk-count">{{ n_reading }} reading · {{ n_toread }} to read · {{ n_finished }} finished</p>
+<div class="bk-toolbar">
+<input type="text" id="bk-search" placeholder="Search title, author…" aria-label="Search books" autocomplete="off">
+<select id="bk-filter-status" aria-label="Filter by status">
+<option value="">All statuses</option>
+<option value="reading">Reading</option>
+<option value="to read">To read</option>
+<option value="finished">Finished</option>
+</select>
+<button type="button" class="bk-star-filter" id="bk-filter-star" aria-pressed="false" title="Show only starred books">★ Starred</button>
 </div>
-{% for r in rows %}
-{% if r.status == status %}
+<div class="bk-wrap">
+<table class="bk-table">
+<thead>
+<tr><th aria-sort="none" class="bk-star-col"><button type="button" class="bk-sort" data-sort="starred" title="Sort by star" aria-label="Star">★<span class="bk-arrow"></span></button></th><th aria-sort="none"><button type="button" class="bk-sort" data-sort="title">Title<span class="bk-arrow"></span></button></th><th aria-sort="none"><button type="button" class="bk-sort" data-sort="author">Author<span class="bk-arrow"></span></button></th><th aria-sort="none"><button type="button" class="bk-sort" data-sort="progress">Progress<span class="bk-arrow"></span></button></th></tr>
+</thead>
+<tbody id="bk-body">
+{% for r in site.data.books %}
 {% assign row_key = r.title | downcase %}
 {% assign book = nil %}
 {% for b in site.books %}
 {% assign key = b.list_title | default: b.title | downcase %}
 {% if key == row_key %}{% assign book = b %}{% break %}{% endif %}
 {% endfor %}
-{% if book %}
-<a class="news-row" href="{{ book.url }}">
-<span class="news-title">{{ r.title | escape }}<span class="reading-author">{{ r.author | escape }}</span></span>
-<span class="reading-idea">{{ book.main_idea }}</span>
-</a>
-{% else %}
-<div class="news-row">
-<span class="news-title">{{ r.title | escape }}<span class="reading-author">{{ r.author | escape }}</span></span>
-<span class="reading-idea"></span>
-</div>
-{% endif %}
-{% endif %}
+{% assign progress = r.progress | default: 0 %}
+<tr class="bk-row" data-order="{{ forloop.index0 }}" data-status="{{ r.status }}" data-starred="{% if r.starred %}1{% else %}0{% endif %}" data-progress="{{ progress }}">
+<td class="bk-star-col"><span class="bk-star{% if r.starred %} on{% endif %}" title="{% if r.starred %}Starred{% else %}Not starred{% endif %}">{% if r.starred %}★{% else %}☆{% endif %}</span></td>
+<td class="bk-title">{% if book %}<a href="{{ book.url }}">{{ r.title | escape }}</a>{% else %}{{ r.title | escape }}{% endif %}</td>
+<td class="bk-author">{{ r.author | escape }}</td>
+<td class="bk-progress" title="{{ progress }}%"><span class="bk-bar"><span class="bk-fill{% if r.status == 'finished' %} done{% endif %}" style="width:{{ progress }}%"></span></span><span class="bk-pct">{{ progress }}%</span></td>
+</tr>
 {% endfor %}
+<tr class="bk-empty" hidden><td class="empty" colspan="4">No books match.</td></tr>
+</tbody>
+</table>
 </div>
-{% endfor %}
+</div>
+<script>
+// search, filters and column sort for the books table, as on C-OS: a header cycles A→Z, Z→A, then back to the default order
+(function () {
+  var body = document.getElementById("bk-body");
+  if (!body) return;
+  var rows = Array.prototype.slice.call(body.querySelectorAll(".bk-row"));
+  var empty = body.querySelector(".bk-empty");
+  var search = document.getElementById("bk-search");
+  var status = document.getElementById("bk-filter-status");
+  var starBtn = document.getElementById("bk-filter-star");
+  var starOnly = false;
+  var sort = { key: "", dir: 1 };
+  var collator = new Intl.Collator("en", { sensitivity: "base", numeric: true });
+  var STATUS_ORDER = { "reading": 0, "to read": 1, "finished": 2 };
+  var value = {
+    starred: function (r) { return r.dataset.starred === "1" ? 0 : 1; },
+    title: function (r) { return r.querySelector(".bk-title").textContent.trim(); },
+    author: function (r) { return r.querySelector(".bk-author").textContent.trim(); },
+    progress: function (r) { return Number(r.dataset.progress); }
+  };
+
+  function compare(a, b) {
+    if (!sort.key) return a.dataset.order - b.dataset.order;
+    var va = value[sort.key](a), vb = value[sort.key](b);
+    if ((va === "") !== (vb === "")) return va === "" ? 1 : -1;   // empty values last either way
+    var c = typeof va === "number" ? va - vb : collator.compare(va, vb);
+    return c * sort.dir || STATUS_ORDER[a.dataset.status] - STATUS_ORDER[b.dataset.status] || collator.compare(value.title(a), value.title(b));
+  }
+
+  function render() {
+    var q = search.value.trim().toLowerCase(), fs = status.value, shown = 0;
+    rows.sort(compare).forEach(function (r) {
+      var text = (value.title(r) + " " + value.author(r)).toLowerCase();
+      var show = (!fs || r.dataset.status === fs) && (!starOnly || r.dataset.starred === "1") && (!q || text.indexOf(q) !== -1);
+      r.hidden = !show;
+      if (show) shown++;
+      body.insertBefore(r, empty);
+    });
+    empty.hidden = shown > 0;
+    document.querySelectorAll(".bk-sort").forEach(function (btn) {
+      var on = btn.dataset.sort === sort.key;
+      btn.closest("th").setAttribute("aria-sort", on ? (sort.dir > 0 ? "ascending" : "descending") : "none");
+      btn.querySelector(".bk-arrow").textContent = on ? (sort.dir > 0 ? " ↑" : " ↓") : "";
+    });
+  }
+
+  document.querySelectorAll(".bk-sort").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var key = btn.dataset.sort;
+      if (sort.key !== key) sort = { key: key, dir: 1 };
+      else if (sort.dir > 0) sort.dir = -1;
+      else sort = { key: "", dir: 1 };
+      render();
+    });
+  });
+  starBtn.addEventListener("click", function () {
+    starOnly = !starOnly;
+    starBtn.setAttribute("aria-pressed", starOnly);
+    render();
+  });
+  search.addEventListener("input", render);
+  status.addEventListener("input", render);
+})();
+</script>
