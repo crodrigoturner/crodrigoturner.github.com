@@ -1311,9 +1311,6 @@ a.news-row:hover {
     padding-top: 10px;
 }
 
-.hero .header-item:last-child .social:first-child {
-    margin-left: 0;
-}
 
 .hero .header-item {
     padding: 0;
@@ -1338,21 +1335,17 @@ a.news-row:hover {
     .hero .header-item:first-child {
         grid-row: auto;
     }
-
-    .hero .header-item:last-child .social:first-child {
-        margin-left: 6px;
-    }
 }
 
 /* profile card: rounded-square photo, name and role over a blurred, glowing lower edge */
 .profile-card {
     position: relative;
-    width: 240px;
+    width: 216px;
     aspect-ratio: 1;
     margin: 0 auto;
-    border-radius: 48px;
+    border-radius: 43px;
     overflow: hidden;
-    box-shadow: 0 30px 50px -20px rgb(230 200 90 / 45%), 0 10px 30px var(--shadow-card);
+    box-shadow: 0 16px 28px -16px rgb(230 200 90 / 30%), 0 4px 12px var(--shadow-soft);
 }
 
 .profile-card img {
@@ -1397,8 +1390,25 @@ a.news-row:hover {
     font-size: .95em;
 }
 
-.hero .social {
-    margin: 0 6px;
+/* email button under the intro */
+.contact-button,
+.contact-button:visited {
+    display: inline-block;
+    padding: 8px 20px;
+    border-radius: 999px;
+    background: var(--color-link);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.contact-button:hover {
+    background: var(--color-link-hover);
+    color: #fff;
+}
+
+.contact-button::after {
+    content: none !important;
 }
 
 /* updates come after the posts in the page, but show first */
