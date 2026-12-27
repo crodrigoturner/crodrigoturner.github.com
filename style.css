@@ -135,10 +135,10 @@ header nav li:nth-child(5n+5) { --nav-color: #7a4fa38a; }
 
 header nav a {
     display: block;
-    padding: 4px 0;
-    border-bottom: 2px solid transparent;
+    
+    border-bottom: 1px solid transparent;
     font-size: 1.2em;
-    font-weight: 700;
+   
     text-decoration: none;
     color: var(--color-text);
     padding:20px 0;
@@ -147,9 +147,9 @@ header nav a {
 header nav a:hover,
 header nav a:focus-visible,
 header nav a.active {
-    border-bottom: 2px solid var(--nav-color);
+    border-bottom: 1px solid var(--nav-color);
     color: var(--color-text);
-    opacity: 1;
+    opacity: .7;
 }
 
 /* MAIN CONTENT — one centred column, 760px at most, on every page */
@@ -1541,12 +1541,6 @@ a.news-row:hover {
     text-align: center;
     line-height: 1.2;
     text-shadow: 0 1px 8px rgb(0 0 0 / 35%);
-}
-
-.profile-card strong {
-    display: block;
-    color: #fff;
-    font: 500 1.5em/1.2 "Bricolage Grotesque", sans-serif;
 }
 
 .profile-card span {
