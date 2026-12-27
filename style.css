@@ -106,7 +106,7 @@ header {
     justify-content: space-between;
     gap: 10px 40px;
     width: 100%;
-    padding: 16px calc(max(220px, (100% - 800px) / 2) + 20px);
+    padding: 0px calc(max(220px, (100% - 800px) / 2) + 20px);
     border-bottom: 1px solid var(--color-border);
 }
 
@@ -129,9 +129,9 @@ header nav ul {
 /* each link has its own colour, shown as a 2px line under it on hover and on the current page */
 header nav li:nth-child(5n+1) { --nav-color: var(--color-link); }
 header nav li:nth-child(5n+2) { --nav-color: var(--color-accent); }
-header nav li:nth-child(5n+3) { --nav-color: #2f7d4f; }
-header nav li:nth-child(5n+4) { --nav-color: #d9a400; }
-header nav li:nth-child(5n+5) { --nav-color: #7a4fa3; }
+header nav li:nth-child(5n+3) { --nav-color: #2f7d4f86; }
+header nav li:nth-child(5n+4) { --nav-color: #d9a3009d; }
+header nav li:nth-child(5n+5) { --nav-color: #7a4fa38a; }
 
 header nav a {
     display: block;
