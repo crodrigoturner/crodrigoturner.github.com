@@ -1,9 +1,9 @@
 {% comment %}
   Books table, the same as the Books page of C-OS (crrt.online/books), read-only.
-  The rows are _data/books.json, a copy of the Supabase table public.books (title, author, status, progress, starred),
+  The rows are _data/books.json, a copy of the Supabase table public.books (title, author, status, progress),
   in its default order: reading, to read, finished, then most recently edited first.
   A book with a page in _books (same title, or `list_title:` in its front matter) links to it.
-  The script below adds search, the status and star filters, and sorting by column.
+  The script below adds search, the status filter, and sorting by column.
 {% endcomment %}
 {% assign n_reading = site.data.books | where: "status", "reading" | size %}
 {% assign n_toread = site.data.books | where: "status", "to read" | size %}
@@ -18,12 +18,11 @@
 <option value="to read">To read</option>
 <option value="finished">Finished</option>
 </select>
-<button type="button" class="bk-star-filter" id="bk-filter-star" aria-pressed="false" title="Show only starred books">★ Starred</button>
 </div>
 <div class="bk-wrap">
 <table class="bk-table">
 <thead>
-<tr><th aria-sort="none" class="bk-star-col"><button type="button" class="bk-sort" data-sort="starred" title="Sort by star" aria-label="Star">★<span class="bk-arrow"></span></button></th><th aria-sort="none"><button type="button" class="bk-sort" data-sort="title">Title<span class="bk-arrow"></span></button></th><th aria-sort="none"><button type="button" class="bk-sort" data-sort="author">Author<span class="bk-arrow"></span></button></th><th aria-sort="none"><button type="button" class="bk-sort" data-sort="progress">Progress<span class="bk-arrow"></span></button></th></tr>
+<tr><th aria-sort="none"><button type="button" class="bk-sort" data-sort="title">Title<span class="bk-arrow"></span></button></th><th aria-sort="none"><button type="button" class="bk-sort" data-sort="author">Author<span class="bk-arrow"></span></button></th><th aria-sort="none"><button type="button" class="bk-sort" data-sort="progress">Progress<span class="bk-arrow"></span></button></th></tr>
 </thead>
 <tbody id="bk-body">
 {% for r in site.data.books %}
@@ -34,14 +33,13 @@
 {% if key == row_key %}{% assign book = b %}{% break %}{% endif %}
 {% endfor %}
 {% assign progress = r.progress | default: 0 %}
-<tr class="bk-row" data-order="{{ forloop.index0 }}" data-status="{{ r.status }}" data-starred="{% if r.starred %}1{% else %}0{% endif %}" data-progress="{{ progress }}">
-<td class="bk-star-col"><span class="bk-star{% if r.starred %} on{% endif %}" title="{% if r.starred %}Starred{% else %}Not starred{% endif %}">{% if r.starred %}★{% else %}☆{% endif %}</span></td>
+<tr class="bk-row" data-order="{{ forloop.index0 }}" data-status="{{ r.status }}" data-progress="{{ progress }}">
 <td class="bk-title">{% if book %}<a href="{{ book.url }}">{{ r.title | escape }}</a>{% else %}{{ r.title | escape }}{% endif %}</td>
 <td class="bk-author">{{ r.author | escape }}</td>
 <td class="bk-progress" title="{{ progress }}%"><span class="bk-bar"><span class="bk-fill{% if r.status == 'finished' %} done{% endif %}" style="width:{{ progress }}%"></span></span><span class="bk-pct">{{ progress }}%</span></td>
 </tr>
 {% endfor %}
-<tr class="bk-empty" hidden><td class="empty" colspan="4">No books match.</td></tr>
+<tr class="bk-empty" hidden><td class="empty" colspan="3">No books match.</td></tr>
 </tbody>
 </table>
 </div>
@@ -55,13 +53,10 @@
   var empty = body.querySelector(".bk-empty");
   var search = document.getElementById("bk-search");
   var status = document.getElementById("bk-filter-status");
-  var starBtn = document.getElementById("bk-filter-star");
-  var starOnly = false;
   var sort = { key: "", dir: 1 };
   var collator = new Intl.Collator("en", { sensitivity: "base", numeric: true });
   var STATUS_ORDER = { "reading": 0, "to read": 1, "finished": 2 };
   var value = {
-    starred: function (r) { return r.dataset.starred === "1" ? 0 : 1; },
     title: function (r) { return r.querySelector(".bk-title").textContent.trim(); },
     author: function (r) { return r.querySelector(".bk-author").textContent.trim(); },
     progress: function (r) { return Number(r.dataset.progress); }
@@ -79,7 +74,7 @@
     var q = search.value.trim().toLowerCase(), fs = status.value, shown = 0;
     rows.sort(compare).forEach(function (r) {
       var text = (value.title(r) + " " + value.author(r)).toLowerCase();
-      var show = (!fs || r.dataset.status === fs) && (!starOnly || r.dataset.starred === "1") && (!q || text.indexOf(q) !== -1);
+      var show = (!fs || r.dataset.status === fs) && (!q || text.indexOf(q) !== -1);
       r.hidden = !show;
       if (show) shown++;
       body.insertBefore(r, empty);
@@ -100,11 +95,6 @@
       else sort = { key: "", dir: 1 };
       render();
     });
-  });
-  starBtn.addEventListener("click", function () {
-    starOnly = !starOnly;
-    starBtn.setAttribute("aria-pressed", starOnly);
-    render();
   });
   search.addEventListener("input", render);
   status.addEventListener("input", render);

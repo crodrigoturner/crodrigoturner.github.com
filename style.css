@@ -98,68 +98,57 @@ body {
 }
 
 
-/* HEADER — full-width row on top of every page: site name fixed on the left, nav centred */
+/* HEADER — site name on the left, nav on the right, lined up with the content column; a thin line below */
 header {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
+    justify-content: space-between;
+    gap: 10px 40px;
     width: 100%;
-    /* same sides as the content column; never below 240px, to leave room for the fixed site name */
-    padding: 10px max(240px, (100% - 960px) / 2);
-  
+    padding: 16px calc(max(220px, (100% - 800px) / 2) + 20px);
+    border-bottom: 1px solid var(--color-border);
 }
 
 header h1 {
-    position: fixed;
-    top: 20px;
-    left: 40px;
+    float: none;
     width: auto;
-    z-index: 1;
-}
-
-/* site name hidden from view; screen readers still announce it */
-header h1 {
-    position: absolute !important;
-    width: 1px !important;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-}
-
-header nav {
-    width: 100%;
+    margin: 0;
+    text-align: left;
 }
 
 header nav ul {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px 40px;
+    justify-content: flex-end;
+    gap: 10px 28px;
     margin: 0;
+    padding: 0;
 }
+
+/* each link has its own colour, shown as a 2px line under it on hover and on the current page */
+header nav li:nth-child(5n+1) { --nav-color: var(--color-link); }
+header nav li:nth-child(5n+2) { --nav-color: var(--color-accent); }
+header nav li:nth-child(5n+3) { --nav-color: #2f7d4f; }
+header nav li:nth-child(5n+4) { --nav-color: #d9a400; }
+header nav li:nth-child(5n+5) { --nav-color: #7a4fa3; }
 
 header nav a {
     display: block;
-    padding: 6px 8px;
-    border-radius: 5px;
-    text-align: center;
+    padding: 4px 0;
+    border-bottom: 2px solid transparent;
+    font-size: 1.5em;
+    font-weight: 700;
     text-decoration: none;
     color: var(--color-text);
 }
 
 header nav a:hover,
-header nav a:focus-visible {
-    background: var(--shadow-soft);
+header nav a:focus-visible,
+header nav a.active {
+    border-bottom: 2px solid var(--nav-color);
+    color: var(--color-text);
     opacity: 1;
-    color:var(--color-text);
-}
-
-/* icon above each link; a page picks its own with nav_icon in its front matter */
-header nav img {
-    display: block;
-    width: 40px;
-    height: 40px;
-    margin: 0 auto 4px;
 }
 
 /* MAIN CONTENT — one centred column, 760px at most, on every page */
@@ -1066,7 +1055,7 @@ a.news-row:hover {
     content: none;
 }
 
-/* BOOKS TABLE — reading page, same table as the C-OS Books page: star, title, author, progress */
+/* BOOKS TABLE — reading page, after the C-OS Books page: title, author, progress */
 .bk {
     clear: both;
     margin-top: 30px;
@@ -1086,8 +1075,7 @@ a.news-row:hover {
 }
 
 .bk-toolbar input,
-.bk-toolbar select,
-.bk-star-filter {
+.bk-toolbar select {
     padding: 6px 10px;
     border: 1px solid var(--news-line);
     border-radius: 6px;
@@ -1102,15 +1090,8 @@ a.news-row:hover {
     min-width: 140px;
 }
 
-.bk-toolbar select,
-.bk-star-filter {
+.bk-toolbar select {
     cursor: pointer;
-}
-
-.bk-star-filter[aria-pressed="true"] {
-    color: #b7791f;
-    border-color: #b7791f;
-    background: #fdf3dc;
 }
 
 .bk-wrap {
@@ -1152,22 +1133,6 @@ a.news-row:hover {
 .bk-sort:focus-visible {
     outline: 1px solid var(--color-link);
     outline-offset: 2px;
-}
-
-.bk-table .bk-star-col {
-    width: 28px;
-    padding-right: 6px;
-    text-align: center;
-}
-
-.bk-star {
-    color: var(--color-muted);
-    opacity: .5;
-}
-
-.bk-star.on {
-    color: #b7791f;
-    opacity: 1;
 }
 
 .bk-title {
@@ -1371,15 +1336,8 @@ a.news-row:hover {
 }
 
 @media only screen and (max-width: 1100px) {
-    /* no room beside the content, so the site name joins the header above the nav */
     header {
-        flex-direction: column;
-        gap: 10px;
-        padding: 20px max(20px, (100% - 960px) / 2);
-    }
-
-    header h1 {
-        position: static;
+        padding: 16px calc(max(0px, (100% - 800px) / 2) + 20px);
     }
 
     section {
