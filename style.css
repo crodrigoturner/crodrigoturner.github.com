@@ -1549,6 +1549,45 @@ a.news-row:hover {
     font-size: .95em;
 }
 
+/* CONTACT FORM — contact page: labels above full-width fields */
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 20px 0 40px;
+}
+
+.contact-form label {
+    margin-top: 10px;
+    font-weight: 600;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--news-line);
+    border-radius: 8px;
+    background: none;
+    color: var(--color-text);
+    font: inherit;
+}
+
+.contact-form textarea {
+    resize: vertical;
+}
+
+.contact-form input:focus-visible,
+.contact-form textarea:focus-visible {
+    outline: 2px solid var(--color-link);
+    outline-offset: 1px;
+}
+
+.contact-form .contact-button {
+    align-self: flex-start;
+    margin-top: 20px;
+}
+
 /* email button under the intro
    From Uiverse.io by d4niz - https://uiverse.io/d4niz/good-octopus-19
    MIT License, Copyright (c) d4niz (d4niz) */
