@@ -1020,6 +1020,7 @@ a.news-row:hover {
 .post-content blockquote,
 .post-content td {
     font-family: "Andada Pro", Georgia, serif;
+    font-size:1.1em;
 }
 
 .blog-post {
