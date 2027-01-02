@@ -23,7 +23,7 @@
 {% endif %}
 </div>
 {% endif %}
-{{content}}
+{% if page.collection == "posts" %}<div class="post-content">{{content}}</div>{% else %}{{content}}{% endif %}
 </article>
 </section>
 <script>

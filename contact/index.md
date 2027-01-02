@@ -2,6 +2,7 @@
 layout: page
 title: Contact
 excerpt: "Send me a message or find me elsewhere."
+nav_order: 5 
 lang: en
 ---
 

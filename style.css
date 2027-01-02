@@ -9,6 +9,14 @@
     font-display: swap;
 }
 
+@font-face {
+    font-family: "Andada Pro";
+    src: url("/fonts/AndadaPro%5Bwght%5D.woff2") format("woff2");
+    font-weight: 400 840;
+    font-style: normal;
+    font-display: swap;
+}
+
 :root {
     --site-width: 960px;
     --color-text: #2b2e32;
@@ -1006,6 +1014,14 @@ a.news-row:hover {
 }
 
 /* WRITING: full posts one after another, the title is the permalink */
+/* post text in Andada Pro, a serif for long reading; headings and the rest of the site stay in Bricolage Grotesque */
+.post-content p,
+.post-content li,
+.post-content blockquote,
+.post-content td {
+    font-family: "Andada Pro", Georgia, serif;
+}
+
 .blog-post {
     display: flow-root;
     clear: both;
